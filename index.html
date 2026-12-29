@@ -12,7 +12,7 @@
 <script>/* chuyển từ Zalo sang Chrome: trả lại phần #… của đường link */(function(){var u=new URL(location.href),h=u.searchParams.get('_h');if(h){u.searchParams.delete('_h');u.hash=h;history.replaceState(null,'',u.href);}})();</script>
 <script>/* giáo viên có trang riêng (gv.html, cham.html) để cài thành app riêng; link cũ ?app=gv, ?app=cham tự chuyển sang */(function(){var m=location.search.match(/[?&]app=(gv|cham)\b/),p=location.pathname.replace(/[^\/]*$/,'');if(!/^https?:$/.test(location.protocol))return;if(m)location.replace(p+m[1]+'.html'+location.search+location.hash);else if(/\/$/.test(location.pathname))history.replaceState(null,'',p+'index.html'+location.search+location.hash);})();</script>
 <title>Phòng học đa năng thông minh Vật lí THPT</title><link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="css/app.css?v=20261229d">
+<link rel="stylesheet" href="css/app.css?v=20261229e">
 </head>
 <body>
 <header class="app">
@@ -34,11 +34,11 @@
 
 <!-- Nạp phần mềm: thư viện → cấu hình → các chương (theo js/danh-sach-chuong.js) → giao diện -->
 <script src="js/cau-hinh.js"></script>
-<script src="js/giam-khao.js?v=20261229d"></script><!-- tài khoản demo cho giám khảo -->
+<script src="js/giam-khao.js?v=20261229e"></script><!-- tài khoản demo cho giám khảo -->
 <script src="js/danh-sach-chuong.js"></script>
 <script>
 (function () {
-  var V = '?v=20261229d'; // đổi số này khi cập nhật để máy học sinh tải bản mới
+  var V = '?v=20261229e'; // đổi số này khi cập nhật để máy học sinh tải bản mới
   var core = ['js/cau-truc-de.js', 'js/thu-vien.js', 'js/cong-thuc.js', 'js/hinh-vat-li.js', 'js/ngan-hang.js', 'js/tim-kiem.js', 'js/huong-dan.js', 'js/tro-choi.js'];
   var chap = (window.DS_CHUONG || []).map(function (d) { return d + '.js'; }).concat(['js/de-tong-hop.js', 'js/on-tap.js']); // ngân hàng câu hỏi từng chương, rồi các đề tổng hợp theo kì
   var app = ['js/de-giao-vien.js', 'js/lop-tuong-tac.js', 'js/ma-chuyen.js', 'js/quet-qr.js', 'js/phieu-to.js', 'js/phieu-mo-rong.js', 'js/ma-du-thi.js', 'js/thanh-pho.js', 'js/ung-dung.js', 'js/cai-dat.js'];

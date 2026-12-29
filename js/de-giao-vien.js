@@ -20,7 +20,7 @@ function makeDocxTemplate() {
     P('4. Phần III: dòng "Đáp án: 6,4" – tối đa 4 kí tự gồm chữ số, dấu phẩy, dấu trừ. Câu chọn nhận định: ghi các số thứ tự đúng theo thứ tự tăng dần, ví dụ "Đáp án: 135".', { i: true, c: G, sz: 22 }),
     P('5. Có thể thêm dòng "Lời giải: …" ngay sau đáp án (dùng khi học sinh luyện tập hoặc khi giáo viên cho xem đáp án).', { i: true, c: G, sz: 22 }),
     P('6. Hình ảnh: chèn ảnh (Insert → Pictures) vào một dòng riêng, ngay dưới câu dẫn của câu hỏi. Nên có ít nhất 20% số câu có hình.', { i: true, c: G, sz: 22 }),
-    P('7. Công thức, kí hiệu: gõ dạng LaTeX đặt giữa hai dấu $, ví dụ $1\\,\\text{m} = 100\\,\\text{cm}$ hoặc $t(^\\circ\\text{F}) = t(^\\circ\\text{C}) \\times 1{,}8 + 32$. Không dùng công cụ Equation của Word.', { i: true, c: G, sz: 22 }),
+    P('7. Công thức, kí hiệu: gõ dạng LaTeX đặt giữa hai dấu $, ví dụ $1\\,\\text{m} = 100\\,\\text{cm}$ hoặc $t(^\\circ\\text{F}) = t(^\\circ\\text{C}) \\times 1{,}8 + 32$. Cũng có thể gõ bằng Insert → Equation của Word.', { i: true, c: G, sz: 22 }),
     P('8. Nên soạn ít nhất 18 câu Phần I, 4 câu Phần II, 6 câu Phần III. Nếu soạn nhiều hơn, mỗi lần làm bài phần mềm lấy ngẫu nhiên đủ 18 – 4 – 6 câu; thứ tự câu và thứ tự phương án luôn được trộn.', { i: true, c: G, sz: 22 }),
     P('9. Câu hỏi bằng TIẾNG ANH (đề án đưa tiếng Anh thành ngôn ngữ thứ hai): viết "[EN]" ngay sau "Câu 3." rồi viết câu hỏi, các phương án, lời giải bằng tiếng Anh. Khi đăng đề, giáo viên khai báo số điểm/số câu tiếng Anh; phần mềm chọn đủ các câu [EN] và bắt buộc học sinh làm bằng tiếng Anh.', { i: true, c: G, sz: 22 }),
     P(''),
@@ -207,6 +207,10 @@ function parseExamLines(lines) {
     if (!t && !L.imgs.length) continue;
     if (isKeyHead(n)) { close(); keyMode = true; keyPart = null; continue; }
     if (!keyMode && L.cells && L.cells.length >= 3 && /^(cau|cau hoi|cau so|question)$/.test(norm(L.cells[0])) && L.cells.slice(1).every(c => /^\d{1,2}$/.test(c.trim()) || !c.trim())) { close(); keyMode = true; }
+    /* bảng đáp án Phần III không có tiêu đề: mỗi dòng "số câu | đáp số", hoặc hàng số câu 1 2 3… rồi hàng đáp số */
+    if (!keyMode && cur && cur.part === 'sa' && L.cells) { const c = L.cells.map(x => x.trim()), so = c[0].match(/^(?:C[âa]u\s*)?(\d{1,2})$/i);
+      if (c.length === 2 && so && /^-?\d+(?:[.,]\d+)?$/.test(c[1])) { key.sa[+so[1]] = c[1]; keyN++; continue; }
+      if (c.length >= 3 && c.every((x, i) => x === String(i + 1))) { close(); keyMode = true; keyPart = 'sa'; keyLine.row = c.map(Number); continue; } }
     const pp = partOf(t, n);
     if (pp) { if (keyMode) keyPart = pp; else { close(); part = pp; } continue; }
     if (/^(het|-+\s*het\s*-+|\*+\s*het)/.test(n) && t.length < 20) { close(); continue; }
@@ -266,6 +270,8 @@ function parseExamLines(lines) {
       const comp = nA2.replace(/[^a-z]/g, ''); if (marks.length !== 4 && /^[ds]{4}$/.test(comp)) marks = [...comp].map(c => c === 'd');
       let st = its.map(x => x.text.trim());
       if (marks.length !== 4) { const tails = st.map(s => norm(s).match(/[\s(\-–]+(dung|sai|d|s)\)?\.?$/)); if (tails.every(Boolean)) { marks = tails.map(m => m[1][0] === 'd'); st = st.map(s => s.replace(/[\s(\-–]+(Đúng|Sai|Đ|S)\)?\.?$/i, '').trim()); bump('tfTail'); } }
+      /* ý đúng được gạch chân / tô màu ở nhãn a), b), c), d) */
+      if (marks.length !== 4 && its.length === 4 && its.some(x => x.mk) && !its.every(x => x.mk)) { marks = its.map(x => x.mk); bump('tfMark'); }
       const pr = []; if (st.length !== 4) pr.push(`cần đủ 4 ý a), b), c), d) (đọc được ${st.length})`); if (marks.length !== 4) pr.push('chưa có đáp án Đ/S cho đủ 4 ý (ví dụ "Đáp án: Đ S Đ S")');
       if (st.concat(stem).join(' ').includes(CT_HONG)) pr.push(LOI_CT);
       while (st.length < 4) st.push('');
@@ -288,6 +294,7 @@ function parseExamLines(lines) {
   if (cnt.relabel) fixes.push(`Đổi nhãn phương án viết thường (a., b.) sang dạng chuẩn A., B., C., D. (${cnt.relabel} câu).`);
   if (cnt.fromKey) fixes.push(`Lấy đáp án từ bảng đáp án (cuối đề hoặc bảng "Câu – Đáp án") cho ${cnt.fromKey} câu.`);
   if (cnt.marked) fixes.push(`Nhận đáp án theo phương án được gạch chân / tô màu / in đậm cho ${cnt.marked} câu – thầy cô kiểm tra lại giúp.`);
+  if (cnt.tfMark) fixes.push(`Nhận ý đúng theo nhãn a), b), c), d) được gạch chân / tô màu cho ${cnt.tfMark} câu đúng sai; ý không gạch chân là Sai – thầy cô kiểm tra lại giúp.`);
   if (cnt.tfTail) fixes.push(`Nhận đáp án Đ/S ghi ở cuối từng ý cho ${cnt.tfTail} câu đúng sai.`);
   if (cnt.moved) fixes.push(`Xếp lại ${cnt.moved} câu vào đúng phần theo dạng câu hỏi (nhiều lựa chọn / đúng sai / trả lời ngắn).`);
   if (essay) fixes.push(`Bỏ qua ${essay} câu tự luận (phần mềm chỉ chấm trắc nghiệm theo CV 7991).`);
@@ -310,6 +317,8 @@ async function bankToDocx(bank, note) {
     run = (txt, o) => String(txt).split(/(\$[^$]+\$)/).filter((s, i, A) => s || A.length === 1).map(s => /^\$[^$]+\$$/.test(s) ? tex2omml(s.slice(1, -1).replace(/&lt;|</g, '\\lt ').replace(/&gt;|>/g, '\\gt ')) : chu(s, o)).join('');
   const P = (txt, o = {}) => `<w:p><w:pPr>${o.center ? '<w:jc w:val="center"/>' : ''}<w:spacing w:after="60"/></w:pPr>${run(txt, o)}</w:p>`;
   const PL = (label, txt, o = {}) => `<w:p><w:pPr><w:spacing w:after="60"/></w:pPr>${run(label, { b: true, c: o.c })}${run(txt, o)}</w:p>`;
+  /* câu dẫn nhiều dòng: mỗi dòng một đoạn để đọc lại vẫn xuống dòng đúng */
+  const PC = (label, txt) => { const [d, ...sau] = String(txt).split('<br>'); return PL(label, d) + sau.map(x => P(x)).join(''); };
   const size = src => new Promise(r => { const im = new Image(); im.onload = () => r([im.naturalWidth || 400, im.naturalHeight || 300]); im.onerror = () => r([400, 300]); im.src = src; });
   const pic = async src => {
     const m = src.match(/^data:image\/(png|jpeg|gif|bmp|webp|svg\+xml);base64,(.*)$/); if (!m) return '';
@@ -323,9 +332,9 @@ async function bankToDocx(bank, note) {
   let body = bank._dauRieng ? '' : P(bank.title || 'ĐỀ KIỂM TRA', { b: true, center: true, sz: 30, c: '6A1070' }) + P(bank._phu || '(Đề đã được Phòng học đa năng thông minh Vật lí THPT chuẩn hoá theo mẫu – có thể chỉnh sửa rồi tải lên lại)', { i: true, center: true, sz: 20, c: '1F4E79' });
   if (note) body += P(note, { i: true, sz: 20, c: '1F4E79' });
   if (!bank._them) body += PL('TÊN ĐỀ: ', bank.title || 'Đề của giáo viên');
-  if (bank.mc.length) { body += P('PHẦN I', { b: true, c: H }); for (const [i, q] of bank.mc.entries()) { body += bad(q) + PL(`Câu ${i + 1}. `, (q.en ? '[EN] ' : '') + q.q) + await imgs(q) + q.o.map((o, j) => P(`${'ABCD'[j]}. ${o}`)).join('') + PL('Đáp án: ', q._bad && q._bad.some(x => /đáp án/.test(x)) ? '?' : 'ABCD'[q.a], { c: H }) + (q.e ? PL('Lời giải: ', q.e) : ''); } }
-  if (bank.tf.length) { body += P('PHẦN II', { b: true, c: H }); for (const [i, q] of bank.tf.entries()) { body += bad(q) + PL(`Câu ${i + 1}. `, (q.en ? '[EN] ' : '') + q.ctx) + await imgs(q) + q.s.map((s, j) => P(`${'abcd'[j]}) ${s[0]}`)).join('') + PL('Đáp án: ', q._bad && q._bad.some(x => /Đ\/S/.test(x)) ? '? ? ? ?' : q.s.map(s => s[1] ? 'Đ' : 'S').join(' '), { c: H }) + (q.e ? PL('Lời giải: ', q.e) : ''); } }
-  if (bank.sa.length) { body += P('PHẦN III', { b: true, c: H }); for (const [i, q] of bank.sa.entries()) { body += bad(q) + PL(`Câu ${i + 1}. `, (q.en ? '[EN] ' : '') + q.q) + await imgs(q) + PL('Đáp án: ', q.a || '?', { c: H }) + (q.e ? PL('Lời giải: ', q.e) : ''); } }
+  if (bank.mc.length) { body += P('PHẦN I', { b: true, c: H }); for (const [i, q] of bank.mc.entries()) { body += bad(q) + PC(`Câu ${i + 1}. `, (q.en ? '[EN] ' : '') + q.q) + await imgs(q) + q.o.map((o, j) => P(`${'ABCD'[j]}. ${o}`)).join('') + PL('Đáp án: ', q._bad && q._bad.some(x => /đáp án/.test(x)) ? '?' : 'ABCD'[q.a], { c: H }) + (q.e ? PL('Lời giải: ', q.e) : ''); } }
+  if (bank.tf.length) { body += P('PHẦN II', { b: true, c: H }); for (const [i, q] of bank.tf.entries()) { body += bad(q) + PC(`Câu ${i + 1}. `, (q.en ? '[EN] ' : '') + q.ctx) + await imgs(q) + q.s.map((s, j) => P(`${'abcd'[j]}) ${s[0]}`)).join('') + PL('Đáp án: ', q._bad && q._bad.some(x => /Đ\/S/.test(x)) ? '? ? ? ?' : q.s.map(s => s[1] ? 'Đ' : 'S').join(' '), { c: H }) + (q.e ? PL('Lời giải: ', q.e) : ''); } }
+  if (bank.sa.length) { body += P('PHẦN III', { b: true, c: H }); for (const [i, q] of bank.sa.entries()) { body += bad(q) + PC(`Câu ${i + 1}. `, (q.en ? '[EN] ' : '') + q.q) + await imgs(q) + PL('Đáp án: ', q.a || '?', { c: H }) + (q.e ? PL('Lời giải: ', q.e) : ''); } }
   if (bank._them) body += await bank._them({ P, PL, run, pic, H }); // phần nội dung riêng (xuất câu hỏi luyện tập / kiểm tra của phần mềm)
   if (!bank._dauRieng) body += P('HẾT', { b: true, center: true });
   const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1418" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`;
