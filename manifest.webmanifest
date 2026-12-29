@@ -1,0 +1,26 @@
+{
+  "id": "/phonghoc_vatli_THPT/index.html?app=gv",
+  "name": "Phòng học đa năng thông minh Vật lí THPT – Giáo viên",
+  "short_name": "Chấm thẻ Vật lí",
+  "start_url": "./gv.html?app=gv",
+  "scope": "./gv.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#8e1f8f",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "icon-quet-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-quet-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài học Vật lí</title><link rel="icon" href="icon-192.png">
+<style>
+:root{--c1:#6a1070;--c2:#c2185b;--nen:#f6f3fa;--vien:#e3dcec;--chu:#1d2433}
+*{box-sizing:border-box}
+body{margin:0;background:var(--nen);color:var(--chu);font:17px/1.5 "Segoe UI",Roboto,Arial,sans-serif;padding:12px 12px calc(20px + env(safe-area-inset-bottom))}
+.khung{max-width:940px;margin:0 auto}
+.tab{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;font-weight:600;border:1.5px solid var(--vien);background:#fff;color:var(--c1);border-radius:10px;padding:9px 16px;cursor:pointer}
+button.on,button.chinh{background:var(--c1);border-color:var(--c1);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+.the{background:#fff;border:1px solid var(--vien);border-radius:14px;padding:14px 16px}
+.mp-t{font-size:21px;margin:0 0 4px}.mp-hd{margin:0 0 10px;color:#4b5468}
+.mp-ch{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.mp-ch button{padding:6px 12px}
+.mp-cv{width:100%;height:auto;display:block;border:1px solid var(--vien);border-radius:10px;background:#fff}
+.mp-ra{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}
+.mp-ra div{background:#f7f3fa;border-radius:10px;padding:7px 11px}.mp-ra span{display:block;font-size:14px;color:#555f75}.mp-ra b{font-variant-numeric:tabular-nums}
+.mp-dk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px}
+.mp-dk span{display:block;font-size:16px}.mp-dk input{width:100%;height:30px;accent-color:var(--c1)}
+.mp-nut{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+ul.tt{margin:0;padding-left:22px}ul.tt li{margin:9px 0}
+.pa{display:block;width:100%;text-align:left;margin:8px 0;color:var(--chu);font-weight:400}
+.pa.dung{background:#e3f4e8;border-color:#1b8a4b;color:#0e5f30;font-weight:700}.pa.sai{background:#fde7e7;border-color:#d32f2f;color:#a31515}
+.gt{background:#fff8e1;border-radius:10px;padding:10px 14px;margin:10px 0}.qimg{margin:8px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="khung"><div class="tab"><button data-t="mp">🔬 Mô phỏng</button><button data-t="tt">📌 Tóm tắt trọng tâm</button><button data-t="ln">✍️ Luyện nhanh 5 câu</button></div>
+<div class="the" id="mp"></div><div class="the" id="tt" hidden></div><div class="the" id="ln" hidden></div></div>
+<script src="js/danh-sach-chuong.js"></script>
+<script>
+/* Trang bài học: bai-hoc.html?b=L10B4 – mô phỏng, tóm tắt và luyện nhanh, lấy dữ liệu từ lop10/, lop11/, lop12/ */
+(function () {
+  var V = '?v=20261229a', b = (new URLSearchParams(location.search).get('b') || 'L10B1').toUpperCase(), lop = (b.match(/^L(\d+)B/) || [])[1];
+  var ds = ['js/thu-vien.js', 'js/hinh-vat-li.js', 'js/ngan-hang.js', 'js/mo-phong.js'].concat((window.DS_CHUONG || []).filter(function (d) { return d.indexOf('lop' + lop + '/') === 0; }).map(function (d) { return d + '.js'; })), i = 0;
+  (function nap() { if (i >= ds.length) return moBai(b); var e = document.createElement('script'); e.src = ds[i++] + V; e.onload = e.onerror = nap; document.body.appendChild(e); })();
+})();
+function moBai(b) {
+  const Q = q => document.querySelector(q), t = TOPICS.find(x => x.id === b); if (!t) { Q('#mp').textContent = 'Không tìm thấy bài học này.'; return; }
+  document.title = tr(t.name); let dungMP = null, daLuyen = false;
+  const X = o => texify(tr(o));
+  const tron = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const luyen = () => {
+    const D = tron(BANKS[b].mc).slice(0, 5), h = Q('#ln'); let k = 0, d = 0;
+    const cau = () => {
+      if (k >= D.length) { h.innerHTML = `<h2 class="mp-t">Đúng ${d}/${D.length} câu</h2><p>${d === D.length ? 'Rất tốt, em đã nắm chắc bài.' : 'Xem lại phần tóm tắt rồi làm thêm một lượt nữa.'}</p><button class="chinh">Làm 5 câu khác</button>`; h.querySelector('button').onclick = luyen; return; }
+      const q = D[k], O = tron(q.o.map((o, i) => [o, i === q.a]));
+      h.innerHTML = `<p><b>Câu ${k + 1}/${D.length}.</b> ${X(q.q)}</p>${q.img ? IMG(q.img) : ''}${O.map((o, i) => `<button class="pa" data-i="${i}"><b>${'ABCD'[i]}.</b> ${X(o[0])}</button>`).join('')}<div class="gt" hidden></div><button class="chinh" id="tiep" hidden>Câu tiếp theo</button>`;
+      h.querySelectorAll('.pa').forEach(n => n.onclick = () => {
+        const i = +n.dataset.i; h.querySelectorAll('.pa').forEach((m, j) => { m.disabled = true; if (O[j][1]) m.classList.add('dung'); });
+        if (O[i][1]) d++; else n.classList.add('sai');
+        const g = h.querySelector('.gt'), u = h.querySelector('#tiep'); g.hidden = u.hidden = false; g.innerHTML = (O[i][1] ? '✅ Đúng. ' : '❌ Chưa đúng. ') + X(q.e); u.onclick = () => { k++; cau(); };
+      });
+    }; cau();
+  };
+  Q('#tt').innerHTML = `<h2 class="mp-t">${tr(t.name)}</h2><ul class="tt">${(TOM_TAT[b] || []).map(x => `<li>${texify(x)}</li>`).join('')}</ul>`;
+  const chon = k => {
+    document.querySelectorAll('[data-t]').forEach(n => n.classList.toggle('on', n.dataset.t === k)); ['mp', 'tt', 'ln'].forEach(x => Q('#' + x).hidden = x !== k);
+    if (dungMP) { dungMP(); dungMP = null; }
+    if (k === 'mp') dungMP = chayMoPhong(Q('#mp'), t.moPhong);
+    if (k === 'ln' && !daLuyen) { daLuyen = true; luyen(); }
+  };
+  document.querySelectorAll('[data-t]').forEach(n => n.onclick = () => chon(n.dataset.t)); if (!t.moPhong) Q('[data-t=mp]').hidden = true; chon(t.moPhong ? 'mp' : 'tt');
+}
+</script>
+</body>
+</html>

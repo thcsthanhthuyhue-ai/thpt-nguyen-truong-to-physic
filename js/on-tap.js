@@ -1,0 +1,22 @@
+/* XẾP HẠNG KẾT QUẢ LÀM BÀI (nút 🏆 trong bảng kết quả của giáo viên) */
+const laOT = () => false, otCfg = () => undefined; // bản Vật lí THPT không dùng đề cương dạng cũ; đề tổng hợp theo kì nằm ở js/de-tong-hop.js
+/* ---------- xếp hạng: điểm cao hơn đứng trước; bằng điểm thì ai làm nhanh hơn đứng trước; mỗi em tính lần tốt nhất ---------- */
+const otGio = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const otSo = (a, b) => b.score - a.score || a.dur - b.dur;
+const otHang = L => { L.sort(otSo); L.forEach((x, i) => x.hang = i && !otSo(L[i - 1], x) ? L[i - 1].hang : i + 1); return L; };
+/* học sinh xem: 10 bạn đầu lớp, không hiện tên bạn khác (máy chủ chỉ cho học sinh xem điểm, không cho xem tên) */
+function otBangHang(lop, rec, em) {
+  const L = otHang(lop.map(x => Object.assign({}, x))), toi = L.find(x => x.key === rec.key), H = L.slice(0, 10); if (toi && !H.includes(toi)) H.push(toi); const huy = ['🥇', '🥈', '🥉'], tot = em.score !== rec.score || em.dur !== rec.dur;
+  return `<h4 style="margin:12px 0 6px">🏆 Bảng xếp hạng lớp ${esc(rec.lop)} – ${rec.mode === 'test' ? 'làm thử như thi' : 'làm bài ôn tập'}</h4><div class="adm-wrap"><table class="adm-table ot-hang"><thead><tr><th>Hạng</th><th>Học sinh</th><th>Điểm</th><th>Thời gian</th></tr></thead><tbody>${H.map(x => `<tr${x === toi ? ' style="background:#fff3c4;font-weight:800"' : ''}><td>${huy[x.hang - 1] || ''} ${x.hang}</td><td class="l">${x === toi ? '👉 ' + esc(rec.name) : 'Bạn cùng lớp'}</td><td>${num2(x.score)}</td><td>${otGio(x.dur)}</td></tr>`).join('')}</tbody></table></div><small>Thời gian ghi phút:giây. Xếp theo điểm trước; bằng điểm thì ai làm nhanh hơn đứng trên. Mỗi bạn tính lần làm tốt nhất.${tot ? ` Lần tốt nhất của em: <b>${num2(em.score)}</b> điểm, ${fmtDurL(em.dur)}.` : ''}</small>`;
+}
+/* giáo viên xem: mỗi em một dòng, có tên */
+function otTongHop(a) {
+  const M = new Map(); a.filter(r => !r.khongTinh && r.mode !== 'card').forEach(r => { const k = r.key || norm(r.name) + '|' + norm(r.sbd) + '|' + norm(r.truong), x = M.get(k); if (!x) M.set(k, { r, n: 1, moi: r }); else { x.n++; if (otSo(r, x.r) < 0) x.r = r; if (r.submitAt > x.moi.submitAt) x.moi = r; } });
+  const L = otHang([...M.values()].map(x => ({ score: +x.r.score, dur: +x.r.dur, r: x.r, n: x.n, moi: x.moi }))), C = {}; L.forEach(x => (C[norm(x.r.truong) + '|' + norm(x.r.lop)] = C[norm(x.r.truong) + '|' + norm(x.r.lop)] || []).push(x)); L.forEach(x => x.chung = x.hang); Object.values(C).forEach(c => { otHang(c); c.forEach(x => x.trongLop = x.hang); }); L.forEach(x => x.hang = x.chung); return L;
+}
+function otXepHang(a, bo) {
+  const de = [...new Set(a.map(r => r.topic))]; if (!a.length) return toast('Chưa có kết quả'); if (de.length > 1) return toast('Hãy chọn một đề ở ô "Tất cả đề" rồi bấm lại để xếp hạng');
+  const L = otTongHop(a); if (!L.length) return toast('Chưa có bài nào được tính điểm'); const ten = a[0].topicName, D = ['Hạng', 'Hạng trong lớp', 'Họ và tên', 'Số báo danh', 'Lớp', 'Điểm cao nhất', 'Thời gian làm', 'Số lần làm', 'Điểm lần gần nhất', 'Nộp lần gần nhất'], dong = x => [x.hang, x.trongLop, x.r.name, x.r.sbd, x.r.lop, r2(x.score), fmtDur(x.dur), x.n, r2(x.moi.score), fmtStamp(x.moi.submitAt)], huy = ['🥇', '🥈', '🥉'];
+  modal('otHangBox', '🏆 Xếp hạng', `<h3 style="margin-top:0">${esc(ten)}</h3><p class="note">${bo ? esc(bo) + ' · ' : ''}<b>${L.length}</b> học sinh. Xếp theo điểm trước; bằng điểm thì ai làm nhanh hơn đứng trên. Em làm nhiều lần thì tính lần tốt nhất.</p><div class="adm-wrap"><table class="adm-table"><thead><tr>${D.map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>${L.map(x => `<tr>${dong(x).map((v, i) => `<td${i === 2 ? ' class="l"' : ''}>${i ? esc(typeof v === 'number' ? String(v).replace('.', ',') : v) : (huy[v - 1] || '') + ' <b>' + v + '</b>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`, `<button class="btn main" id="otHx">⬇ Excel</button><button class="btn ghost" onclick="closeModal('otHangBox')">Đóng</button>`);
+  $('#otHx').onclick = () => { const n = new Date(); download(buildXlsx({ name: 'XepHang', title: 'BẢNG XẾP HẠNG – ' + ten.toUpperCase(), sub: [(bo ? bo + ' · ' : '') + 'Kết xuất lúc ' + fmtStamp(n.toISOString())], head: D, widths: [8, 10, 26, 12, 8, 11, 16, 9, 11, 22], rows: L.map(dong) }), `XepHang_${ten.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\w]+/g, '_')}.xlsx`); };
+}
