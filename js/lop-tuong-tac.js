@@ -1071,7 +1071,7 @@ const CITY = {
 const slugId = s => norm(s).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 60) || 'x';
 /* cài đề của trường vào ngân hàng câu hỏi để trộn và chấm */
 function installExam(meta, bank) {
-  const id = 'EX_' + meta._id; ['mc', 'tf', 'sa'].forEach(p => bank[p] = bank[p] || []);
+  const id = 'EX_' + meta._id; suaDe(meta._id, bank); ['mc', 'tf', 'sa'].forEach(p => bank[p] = bank[p] || []);
   bank.title = meta.title; bank.meta = meta; BANKS[id] = bank; return id;
 }
 
