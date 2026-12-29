@@ -17,6 +17,12 @@ function ctChu(s, thang) {
   if (thang || /[À-ɏḀ-ỿ]/.test(s)) return s.trim() ? `\\text{${s.replace(/[\\{}]/g, '')}}` : s ? '\\,' : '';
   return s.replace(/[\\{}^_~<>]/g, c => ({ '\\': '', '{': '\\{ ', '}': '\\} ', '^': '', _: '', '~': '\\sim ', '<': '\\lt ', '>': '\\gt ' }[c])).replace(/(\d),(?=\d)/g, '$1{,}').replace(/[ \u00a0]+/g, '\\,');
 }
+/* dọn công thức vừa đọc: dấu phẩy thập phân, dấu chấm nhân (13,8.10^8), chỉ có số thì viết như chữ thường */
+function ctGon(s) {
+  s = s.replace(/^(\\,)+|(\\,)+$/g, '').replace(/(\d),(?=\d)/g, '$1{,}').replace(/(\d\{,\}\d+)\.(?=\d)|(\d)\.(?=10(?!\d))/g, '$1$2\\cdot ');
+  if (!s) return '';
+  const so = s.replace(/\{,\}/g, ','); return /^[\d.,+\-−()%/ ]*$/.test(so) ? so : `$${s}$`;
+}
 function omml2tex(goc) {
   const con = (n, t) => Array.from(n.childNodes).filter(c => c.nodeName === 'm:' + t), mot = (n, t) => con(n, t)[0];
   const tt = (n, pr, t) => { const p = mot(n, pr), x = p && mot(p, t); return x ? x.getAttribute('m:val') : null; };
@@ -28,7 +34,7 @@ function omml2tex(goc) {
       case 'm:sSup': return `${o(mot(n, 'e'))}^${o(mot(n, 'sup'))}`;
       case 'm:sSub': return `${o(mot(n, 'e'))}_${o(mot(n, 'sub'))}`;
       case 'm:sSubSup': return `${o(mot(n, 'e'))}_${o(mot(n, 'sub'))}^${o(mot(n, 'sup'))}`;
-      case 'm:sPre': return `^${o(mot(n, 'sup'))}_${o(mot(n, 'sub'))}${o(mot(n, 'e'))}`;
+      case 'm:sPre': return `{}^${o(mot(n, 'sup'))}_${o(mot(n, 'sub'))}${o(mot(n, 'e'))}`;
       case 'm:rad': { const d = D(mot(n, 'deg')); return `\\sqrt${d ? `[${d}]` : ''}${o(mot(n, 'e'))}`; }
       case 'm:d': { const a = tt(n, 'dPr', 'begChr'), b = tt(n, 'dPr', 'endChr'), c = tt(n, 'dPr', 'sepChr'); return ctChu(a === null ? '(' : a) + con(n, 'e').map(D).join(ctChu(c === null ? '|' : c)) + ctChu(b === null ? ')' : b); }
       case 'm:acc': { const c = tt(n, 'accPr', 'chr'); return `${c === '⃗' || c === '→' || c === '⃑' ? '\\vec' : c === '̅' || c === '¯' || c === '̄' ? '\\overline' : c === '̇' ? '\\dot' : c === '~' || c === '̃' ? '\\tilde' : '\\hat'}${o(mot(n, 'e'))}`; }
@@ -43,8 +49,7 @@ function omml2tex(goc) {
       default: return /Pr$/.test(n.nodeName) ? '' : D(n);
     }
   }
-  const s = D(goc).replace(/^(\\,)+|(\\,)+$/g, '').replace(/(\d),(?=\d)/g, '$1{,}');
-  return s ? (/^[\d.,+\-−()%/ ]*$/.test(s.replace(/\{,\}/g, ',')) ? s.replace(/\{,\}/g, ',') : `$${s}$`) : ''; // chỉ có số thì viết như chữ thường
+  return ctGon(D(goc));
 }
 /* LaTeX → OMML, đi qua MathML của tex2mml */
 function tex2omml(tex) {
@@ -72,3 +77,11 @@ function tex2omml(tex) {
 }
 /* \( … \), \[ … \], $$ … $$ (đề có sẵn LaTeX, hoặc MathType chuyển sang LaTeX) → $ … $ */
 const ctDau = s => String(s).replace(/\\[()[\]]/g, '$').replace(/\$\$/g, '$');
+/* Trình duyệt quá cũ không vẽ được MathML thì phân số 3/2 hiện thành 32: nhận ra rồi dùng kiểu dự phòng trong css/app.css (.mml-cu) */
+function thuMathML() {
+  const d = document.createElement('div'); d.style.cssText = 'position:absolute;visibility:hidden;font:20px serif;line-height:normal';
+  d.innerHTML = '<math><mfrac><mn>3</mn><mn>2</mn></mfrac></math>'; document.body.appendChild(d);
+  const [tu, mau] = [...d.querySelectorAll('mn')].map(n => n.getBoundingClientRect().top); d.remove();
+  document.documentElement.classList.toggle('mml-cu', mau - tu < 5); // mẫu số không nằm dưới tử số
+}
+if (typeof document !== 'undefined') { if (document.body) thuMathML(); else document.addEventListener('DOMContentLoaded', thuMathML); }

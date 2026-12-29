@@ -86,6 +86,10 @@ async function docxLines(buf) {
   const red = c => { if (!c || c === 'auto') return false; const n = parseInt(c, 16); if (isNaN(n)) return false; const r = n >> 16, g = n >> 8 & 255, b = n & 255; return r > 150 && g < 90 && b < 90; };
   const doc = P(xml), lines = [];
   const docDuoc = n => Array.from(n.getElementsByTagName('a:blip')).concat(Array.from(n.getElementsByTagName('v:imagedata'))).every(b => { const tg = rels[b.getAttribute('r:embed') || b.getAttribute('r:id')]; return !tg || /\.(png|jpe?g|gif|bmp|svg|webp)$/i.test(tg); });
+  /* công thức MathType / Equation 3.0: đọc trước tất cả, khoá là đối tượng OLE hoặc ảnh WMF */
+  const MT = {}, mtRid = n => { const o = n.getElementsByTagName('o:OLEObject')[0], a = Array.from(n.getElementsByTagName('v:imagedata')).concat(Array.from(n.getElementsByTagName('a:blip'))); return [o && o.getAttribute('r:id'), ...a.map(x => x.getAttribute('r:id') || x.getAttribute('r:embed'))].filter(x => x && rels[x] && /\.(bin|wmf)$/i.test(rels[x])); };
+  for (const t of ['w:object', 'w:pict', 'w:drawing']) for (const n of Array.from(doc.getElementsByTagName(t))) for (const id of mtRid(n)) if (!(id in MT)) { const b = await z.bytes('word/' + rels[id].replace(/^\.?\//, '').replace(/^word\//, '')); MT[id] = b ? mathtype2tex(b) : null; }
+  const mtDoc = n => { for (const id of mtRid(n)) if (MT[id] !== null) return MT[id]; return null; };
   const mu = r => { const pr = r.getElementsByTagName('w:rPr')[0], v = pr && pr.getElementsByTagName('w:vertAlign')[0]; return v ? v.getAttribute('w:val') : ''; };
   const runFmt = r => { const pr = r.getElementsByTagName('w:rPr')[0]; if (!pr) return [false, false];
     const g = n => pr.getElementsByTagName(n)[0], u = g('w:u'), hl = g('w:highlight'), sh = g('w:shd'), col = g('w:color'), b = g('w:b');
@@ -93,12 +97,15 @@ async function docxLines(buf) {
     return [!!m, !!(b && b.getAttribute('w:val') !== '0' && b.getAttribute('w:val') !== 'false')]; };
   // đọc một đoạn văn: chữ + dấu (gạch chân/tô màu) + in đậm cho từng kí tự
   async function para(p) {
-    let t = ''; const mk = [], bd = [];
+    let t = '', eq = null; const mk = [], bd = [], boHinh = new Set();
     const add = (s, m, b) => { t += s; for (let i = 0; i < s.length; i++) { mk.push(m); bd.push(b); } };
     const walk = (n, f) => { for (const c of n.childNodes) {
       if (c.nodeName === 'mc:Fallback') continue; // bản dự phòng của cùng một nội dung
       if (c.nodeName === 'm:oMath') { const g = runFmt(c); add(omml2tex(c), g[0], g[1]); continue; }
       if (c.nodeName === 'w:r') { const v = mu(c); walk(c, runFmt(c).concat(v === 'superscript' ? 1 : v === 'subscript' ? 2 : 0)); continue; }
+      if (c.nodeName === 'w:fldChar') { const k = c.getAttribute('w:fldCharType'); if (k === 'begin') eq = ''; else if (eq !== null) { if (/^\s*eq\b/i.test(eq)) { const g = eq2tex(eq); add(g === null ? CT_HONG : g, f ? f[0] : false, f ? f[1] : false); } eq = null; } continue; }
+      if (c.nodeName === 'w:instrText') { if (eq !== null) eq += c.textContent; continue; }
+      if (c.nodeName === 'w:object' || c.nodeName === 'w:pict' || c.nodeName === 'w:drawing') { const g = mtDoc(c); if (g !== null) { boHinh.add(c); add(g, f ? f[0] : false, f ? f[1] : false); continue; } }
       if ((c.nodeName === 'w:object' || c.nodeName === 'w:pict' || c.nodeName === 'w:drawing') && !docDuoc(c)) { add(CT_HONG, false, false); continue; }
       if (c.nodeName === 'w:t') { const s = c.textContent; add((f && f[2] && s ? chiSo(s, f[2] === 1) : s).replace(/</g, '&lt;'), f ? f[0] : false, f ? f[1] : false); }
       else if (c.nodeName === 'w:tab' || c.nodeName === 'w:br' || c.nodeName === 'w:cr') add(' ', false, false);
@@ -106,6 +113,7 @@ async function docxLines(buf) {
     walk(p, null);
     const imgs = [];
     for (const bl of Array.from(p.getElementsByTagName('a:blip')).concat(Array.from(p.getElementsByTagName('v:imagedata')))) {
+      if ([...boHinh].some(n => n.contains(bl))) continue; // ảnh xem trước của công thức đã đọc được
       const rid = bl.getAttribute('r:embed') || bl.getAttribute('r:id'); const u = rid && await imgURL(rid); if (u) imgs.push(u);
     }
     if (/\$\$|\\[()[\]]/.test(t)) { const t2 = ctDau(t), k = t.length - t2.length; t = t2; mk.splice(0, k); bd.splice(0, k); }
@@ -144,7 +152,7 @@ async function docxLines(buf) {
 async function parseDocxExam(buf) { return parseExamLines(await docxLines(buf)); }
 async function parseExamFile(file) {
   const buf = await file.arrayBuffer(), name = file.name.toLowerCase();
-  if (/\.pdf$/.test(name) || new Uint8Array(buf.slice(0, 5)).join() === '37,80,68,70,45') { const r = parseExamLines(await pdfLines(buf)); r.fixes.unshift('Đọc chữ từ file PDF (hình ảnh trong PDF không lấy được tự động – xem hướng dẫn bổ sung hình bên dưới).'); r.fromPdf = true; return r; }
+  if (/\.pdf$/.test(name) || new Uint8Array(buf.slice(0, 5)).join() === '37,80,68,70,45') { const r = parseExamLines(await pdfLines(buf)); r.fixes.unshift('Đọc chữ từ file PDF (hình ảnh trong PDF không lấy được tự động – xem hướng dẫn bổ sung hình bên dưới). ⚠ PDF không giữ được phân số, căn, số mũ: 3/2 có thể thành 32. Đề có công thức thì dùng file Word (.docx).'); r.fromPdf = true; return r; }
   if (/\.doc$/.test(name)) throw new Error('File .doc (Word 97–2003) chưa đọc được. Hãy mở bằng Word → Lưu thành (Save As) → chọn "Word Document (*.docx)" rồi tải lên lại.');
   return parseDocxExam(buf);
 }
@@ -239,7 +247,7 @@ function parseExamLines(lines) {
   }
   close();
   // ---- phân loại từng câu + gắn đáp án ----
-  const out = { mc: [], tf: [], sa: [] }, probs = [], LOI_CT = `có công thức MathType hoặc hình kiểu cũ (WMF) mà trình duyệt không đọc được, chỗ đó ghi ${CT_HONG}; hãy gõ lại bằng Insert → Equation của Word rồi tải lên lại`;
+  const out = { mc: [], tf: [], sa: [] }, probs = [], LOI_CT = `có công thức hoặc hình kiểu cũ (WMF, EMF) mà trình duyệt không đọc được, chỗ đó ghi ${CT_HONG}; hãy gõ lại bằng Insert → Equation của Word rồi tải lên lại`;
   let essay = 0;
   qs.forEach(q => {
     const its = q.items.slice(0, 4), lowerParen = its.length && its.every(x => x.lower && (x.paren || x.auto));
@@ -354,13 +362,23 @@ async function bankToDocx(bank, note) {
    - Kiểm tra: 3 phần theo CV 7991. Mỗi câu kèm đáp án và lời giải (chữ đỏ).
    ===================================================================== */
 /* công thức $…$ và HTML → chữ thường để ghi vào Word */
+/* \frac{a}{b} → (a)/(b), kể cả khi a, b còn ngoặc nhọn bên trong (nếu bỏ sót thì 3/2 thành 32) */
+function phanSoChu(s) {
+  for (let k; (k = s.search(/\\[dt]?frac\s*\{/)) >= 0;) {
+    const nhom = i => { let d = 0; for (let j = i; j < s.length; j++) { if (s[j] === '{') d++; else if (s[j] === '}' && !--d) return j; } return -1; };
+    const a = s.indexOf('{', k), b = nhom(a); if (b < 0) break; let c = b + 1; while (s[c] === ' ') c++; const e = s[c] === '{' ? nhom(c) : c; if (e < 0) break;
+    s = s.slice(0, k) + '(' + s.slice(a + 1, b) + ')/(' + (s[c] === '{' ? s.slice(c + 1, e) : s[c] || '') + ')' + s.slice(e + 1);
+  }
+  for (let k; (k = s.search(/\\sqrt\s*\{/)) >= 0;) { let d = 0, j = s.indexOf('{', k); const a = j; for (; j < s.length; j++) { if (s[j] === '{') d++; else if (s[j] === '}' && !--d) break; } if (d) break; s = s.slice(0, k) + '√(' + s.slice(a + 1, j) + ')' + s.slice(j + 1); }
+  return s;
+}
 function texChu(t, giu) { // giu: giữ nguyên $…$ để ghi thành công thức Word
   let x = String(t == null ? '' : t); const CT = []; if (giu) x = x.replace(/\$[^$]+\$/g, m => '\u0001' + (CT.push(m) - 1) + '\u0002');
   x = x.replace(/\$([^$]+)\$/g, (m, f) => {
-    let v = f;
-    for (let i = 0; i < 4; i++) v = v.replace(/\\vec\{([^{}]*)\}/g, '$1⃗').replace(/\\vec\s*([A-Za-z])/g, '$1⃗').replace(/\\(?:d|t)?frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)').replace(/\\(?:text|mathrm|mathbf|textbf|mbox|operatorname)\{([^{}]*)\}/g, '$1');
+    let v = phanSoChu(f);
+    for (let i = 0; i < 4; i++) v = v.replace(/\\vec\{([^{}]*)\}/g, '$1⃗').replace(/\\vec\s*([A-Za-z])/g, '$1⃗').replace(/\\(?:text|mathrm|mathbf|textbf|mbox|operatorname)\{([^{}]*)\}/g, '$1');
     v = v.replace(/\\sqrt\{([^{}]*)\}/g, '√($1)');
-    const sup = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '-': '⁻', '+': '⁺' }, sub = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉' };
+    const sup = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '-': '⁻', '−': '⁻', '+': '⁺' }, sub = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉' };
     const SYM = { times: '×', cdot: '·', div: ':', approx: '≈', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', pm: '±', to: '→', rightarrow: '→', Rightarrow: '⇒', leftarrow: '←', circ: '°', degree: '°', Delta: 'Δ', delta: 'δ', alpha: 'α', beta: 'β', gamma: 'γ', lambda: 'λ', mu: 'μ', pi: 'π', rho: 'ρ', sigma: 'σ', omega: 'ω', Omega: 'Ω', theta: 'θ', infty: '∞', percent: '%', ldots: '…', dots: '…', quad: ' ', qquad: '  ' };
     v = v.replace(/\^\{?\\circ\}?/g, '°').replace(/\{,\}/g, ',').replace(/\\[,;:! ]/g, ' ').replace(/\\%/g, '%').replace(/\\left|\\right/g, '')
       .replace(/\\([A-Za-z]+)/g, (m2, w) => SYM[w] !== undefined ? SYM[w] : '')
