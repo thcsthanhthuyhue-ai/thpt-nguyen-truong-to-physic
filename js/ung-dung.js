@@ -7,7 +7,7 @@ async function cityStart(mode, topic) {
   if (prog && prog.mode === mode) localStorage.removeItem(LS_PROG);
   const st = store.get('VLTHPT_city_student', {}); // nhớ trường đã chọn trên máy này
   let preset = null;
-  if (topic && /^EX_/.test(topic)) { preset = await CITY.get('exams/' + topic.slice(3)).catch(() => null); }
+  if (topic && /^EX_/.test(topic)) { preset = await CITY.get('exams/' + topic.slice(3)).catch(() => null); if (preset && preset.chiKT && mode === 'practice') return cityStart('test', topic); } // đề chỉ để kiểm tra
   const body = `<div class="zvai" id="zVai"><button type="button" data-v="ds"><b>🎓 Học sinh có trong danh sách</b><small>Chọn trường rồi chọn đúng tên em</small></button><button type="button" data-v="td"><b>🙋 Thí sinh tự do</b><small>Chưa có tên trong danh sách: tự gõ họ tên, vẫn làm bài được</small></button></div>
     <div class="form-grid"><label>🏫 Trường của em<select id="zSch"><option value="">⏳ Đang tải danh sách trường…</option></select></label><label>${ui('lang')}<select id="sLang" class="langsel"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="fr">Français</option></select></label></div>
     <div id="zWho" hidden><div class="form-grid one" id="zLopL" hidden><label>Lớp của em (chọn lớp để tìm nhanh)<select id="zLop"></select></label></div><div class="ac"><label class="lblb">${ui('name')}<input id="sName" autocomplete="off" placeholder="Gõ họ và tên đệm, ví dụ: Nguyễn Văn"></label><div class="sugg" id="sSugg"></div></div>
@@ -35,7 +35,7 @@ async function cityStart(mode, topic) {
       if (!roster.length) { lock(false); $('#sNote').textContent = 'Trường chưa có danh sách học sinh – em nhập họ tên, số báo danh, lớp.'; } else $('#sNote').textContent = `Gõ họ và tên đệm rồi chọn đúng tên em trong danh sách (${roster.length} học sinh).`;
       const lops = [...new Set(roster.map(s => s.lop).filter(Boolean))].sort((a, b) => String(a).localeCompare(String(b), 'vi', { numeric: true }));
       $('#zLop').innerHTML = '<option value="">Tất cả các lớp</option>' + lops.map(l => `<option value="${esc(l)}">Lớp ${esc(l)}</option>`).join(''); $('#zLopL').hidden = $('#zSch').value !== sid || tuDo !== free || !lops.length; }
-    exams = await CITY.exams(free ? null : sid).catch(() => []); exams = exams.filter(e => e.open !== false);
+    exams = await CITY.exams(free ? null : sid).catch(() => []); exams = exams.filter(e => e.open !== false && !(mode === 'practice' && e.chiKT));
     if ($('#zSch').value !== sid || tuDo !== free) return; // em đã đổi lựa chọn trong lúc tải
     F.sch = free && exams.some(e => e.school === sid) ? sid : 'ALL';
     renderExams();
