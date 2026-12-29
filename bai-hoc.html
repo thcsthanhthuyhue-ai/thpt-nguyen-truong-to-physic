@@ -36,7 +36,7 @@ ul.tt{margin:0;padding-left:22px}ul.tt li{margin:9px 0}
 <script>
 /* Trang bài học: bai-hoc.html?b=L10B4 – mô phỏng, tóm tắt và luyện nhanh, lấy dữ liệu từ lop10/, lop11/, lop12/ */
 (function () {
-  var V = '?v=20261229c', b = (new URLSearchParams(location.search).get('b') || 'L10B1').toUpperCase(), lop = (b.match(/^L(\d+)B/) || [])[1];
+  var V = '?v=20261229d', b = (new URLSearchParams(location.search).get('b') || 'L10B1').toUpperCase(), lop = (b.match(/^L(\d+)B/) || [])[1];
   var ds = ['js/thu-vien.js', 'js/hinh-vat-li.js', 'js/ngan-hang.js', 'js/mo-phong.js'].concat((window.DS_CHUONG || []).filter(function (d) { return d.indexOf('lop' + lop + '/') === 0; }).map(function (d) { return d + '.js'; })), i = 0;
   (function nap() { if (i >= ds.length) return moBai(b); var e = document.createElement('script'); e.src = ds[i++] + V; e.onload = e.onerror = nap; document.body.appendChild(e); })();
 })();
