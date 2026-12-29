@@ -267,7 +267,7 @@ function printCards({ ids, per, trong }) {
     return `<div class="cd"><div class="the">${CARD.svg(id, lb, { khoi: k, cut: false })}</div>${bm}</div>`; }).join('');
   const html = `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Thẻ tương tác A–B–C–D – Phòng học đa năng thông minh Vật lí THPT</title><style>
 @page{size:A4;margin:8mm}body{margin:0;font-family:Arial,sans-serif}
-.bar{padding:10px;background:#8e1f8f;color:#fff;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar button{font-size:16px;padding:8px 14px;border:0;border-radius:8px;cursor:pointer}
+.bar{padding:10px;background:#1257a8;color:#fff;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar button{font-size:16px;padding:8px 14px;border:0;border-radius:8px;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(${cols},${sz + 0.6}cm);gap:${per >= 4 ? '3mm 6mm' : '5mm'};justify-content:center;padding:4mm 0}
 .cd{width:${sz}cm;border:1px dashed #bbb;padding:.3cm;page-break-inside:avoid;break-inside:avoid;box-sizing:content-box}
 .cd .the{width:${sz}cm;height:${sz}cm}.cd svg{width:100%;display:block}.cd .the svg{height:100%}.cd .pbangma{margin-top:1.5mm}
@@ -393,7 +393,7 @@ function bangMaHTML(to) {
 function inBangMa() {
   const html = `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Bảng mã hàng – cột</title><style>@page{size:A4;margin:10mm}body{font-family:Arial,sans-serif;margin:0}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:6mm;padding:4mm}.g svg{width:100%;display:block;break-inside:avoid}
-.bar{padding:10px;background:#8e1f8f;color:#fff}@media print{.bar{display:none}}</style></head><body><div class="bar"><button onclick="print()">🖨 In</button> Bảng mã hàng – cột dùng cho câu trả lời ngắn (10 bảng/trang) – cắt và dán vào mặt sau thẻ hoặc phát cho học sinh.</div><div class="g">${bangMaSVG().repeat(10)}</div></body></html>`;
+.bar{padding:10px;background:#1257a8;color:#fff}@media print{.bar{display:none}}</style></head><body><div class="bar"><button onclick="print()">🖨 In</button> Bảng mã hàng – cột dùng cho câu trả lời ngắn (10 bảng/trang) – cắt và dán vào mặt sau thẻ hoặc phát cho học sinh.</div><div class="g">${bangMaSVG().repeat(10)}</div></body></html>`;
   const w = window.open('', '_blank'); if (!w) { download(new Blob([html], { type: 'text/html;charset=utf-8' }), 'Bang_ma_hang_cot.html'); return; }
   w.document.open(); w.document.write(html); w.document.close();
 }

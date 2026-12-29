@@ -494,7 +494,7 @@ const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenE
 const canFull = () => !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
 function watermarkURL(info) {
   const t = `${info.name} · ${info.sbd} · ${new Date().toLocaleDateString('vi-VN')}`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="170"><text x="10" y="95" transform="rotate(-22 180 85)" font-family="Arial" font-size="17" font-weight="700" fill="rgba(106,16,112,0.15)">${xesc(t)}</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="170"><text x="10" y="95" transform="rotate(-22 180 85)" font-family="Arial" font-size="17" font-weight="700" fill="rgba(11,61,120,0.15)">${xesc(t)}</text></svg>`;
   return `url('data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}')`;
 }
 function renderExam() {

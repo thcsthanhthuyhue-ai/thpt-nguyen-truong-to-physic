@@ -94,7 +94,7 @@ function buildQuiz(container, questions, { shuffle = true } = {}) {
     const exp = document.createElement('div'); exp.className = 'exp';
     exp.innerHTML = q.e || '';
     order.forEach(({ t, k }, pos) => {
-      const b = document.createElement('button'); b.innerHTML = '<b style="color:#6a1070">' + 'ABCD'[pos] + '.</b> ' + t;
+      const b = document.createElement('button'); b.innerHTML = '<b style="color:#0b3d78">' + 'ABCD'[pos] + '.</b> ' + t;
       b.addEventListener('click', () => {
         if (box.dataset.done) return;
         box.dataset.done = 1; answered++;
@@ -655,6 +655,6 @@ const svgOpen = (w, h) => `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org
 const dec = v => String(v).replace('.', TEX_DEC);
 
 /* Nhãn số (1), (2)… và 4 ô biểu tượng – dùng chung cho các chương */
-const numLbl = (x, y, n, c = '#6a1070') => `<text x="${x}" y="${y}" font-size="20" font-weight="800" text-anchor="middle" fill="${c}">(${n})</text>`;
+const numLbl = (x, y, n, c = '#0b3d78') => `<text x="${x}" y="${y}" font-size="20" font-weight="800" text-anchor="middle" fill="${c}">(${n})</text>`;
 /* Hình nhỏ vẽ riêng (ICON_VE), ô biểu tượng (icons4) và các hình lớn khác: xem js/hinh-ve.js */
 const ICON_VE = { ONG: `<rect x="-36" y="-26" width="26" height="46" rx="8" fill="#455a64"/><rect x="10" y="-26" width="26" height="46" rx="8" fill="#455a64"/><rect x="-12" y="-14" width="24" height="16" rx="4" fill="#607d8b"/><circle cx="-23" cy="22" r="13" fill="#90caf9" stroke="#263238" stroke-width="4"/><circle cx="23" cy="22" r="13" fill="#90caf9" stroke="#263238" stroke-width="4"/>` };

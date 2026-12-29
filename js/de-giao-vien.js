@@ -403,7 +403,7 @@ function svgSangPNG(svg, pts) {
       im.onload = () => {
         const c = document.createElement('canvas'); c.width = Math.round(vb[0] * k); c.height = Math.round(vb[1] * k); const g = c.getContext('2d');
         g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
-        (pts || []).forEach(([x, y], j) => { const r = 15 * k; g.beginPath(); g.arc(x * k, y * k, r, 0, 7); g.fillStyle = '#8e1f8f'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke();
+        (pts || []).forEach(([x, y], j) => { const r = 15 * k; g.beginPath(); g.arc(x * k, y * k, r, 0, 7); g.fillStyle = '#1257a8'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke();
           g.fillStyle = '#fff'; g.font = `bold ${Math.round(17 * k)}px Arial`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(j + 1), x * k, y * k + 1); });
         try { res(c.toDataURL('image/png')); } catch (_) { res(''); }
       };

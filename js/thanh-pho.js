@@ -557,7 +557,7 @@ function connectBind() {
 /* ---- biểu tượng app (vẽ bằng canvas) ---- */
 async function iconPNG(size) {
   const c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d'), s = size / 512;
-  const g = x.createLinearGradient(0, 0, size, size); g.addColorStop(0, '#8e1f8f'); g.addColorStop(1, '#e0446c'); x.fillStyle = g; x.fillRect(0, 0, size, size);
+  const g = x.createLinearGradient(0, 0, size, size); g.addColorStop(0, '#1257a8'); g.addColorStop(1, '#e0446c'); x.fillStyle = g; x.fillRect(0, 0, size, size);
   x.fillStyle = '#fff'; x.fillRect(136 * s, 96 * s, 240 * s, 240 * s); x.fillStyle = '#111'; x.fillRect(156 * s, 116 * s, 200 * s, 200 * s);
   x.fillStyle = '#fff'; [[184, 144, 40, 40], [264, 144, 64, 40], [224, 204, 40, 72], [184, 244, 40, 40], [288, 244, 40, 40]].forEach(([a, b, w, h]) => x.fillRect(a * s, b * s, w * s, h * s));
   x.fillStyle = '#fff'; x.font = `bold ${92 * s}px Arial`; x.textAlign = 'center'; x.fillText('VẬT LÍ', 256 * s, 440 * s);
@@ -589,7 +589,7 @@ self.addEventListener('fetch', e => {
 `;
 }
 function manifestJSON() {
-  return JSON.stringify({ name: 'Phòng học đa năng thông minh Vật lí THPT – Giáo viên', short_name: 'Chấm thẻ Vật lí', start_url: './gv.html?app=gv', scope: './gv.html', display: 'standalone', orientation: 'any', background_color: '#ffffff', theme_color: '#8e1f8f', lang: 'vi',
+  return JSON.stringify({ name: 'Phòng học đa năng thông minh Vật lí THPT – Giáo viên', short_name: 'Chấm thẻ Vật lí', start_url: './gv.html?app=gv', scope: './gv.html', display: 'standalone', orientation: 'any', background_color: '#ffffff', theme_color: '#1257a8', lang: 'vi',
     icons: [{ src: 'icon-quet-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' }, { src: 'icon-quet-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] }, null, 2);
 }
 async function githubZip(fbcfg) {

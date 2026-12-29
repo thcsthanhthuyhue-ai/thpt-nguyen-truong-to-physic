@@ -281,7 +281,7 @@
 #gkBar{position:fixed;top:0;left:0;right:0;height:var(--gkh);z-index:2147483000;background:#ffd23f;color:#3b2500;display:flex;gap:8px;align-items:center;padding:0 10px;box-shadow:0 2px 6px rgba(0,0,0,.25);font-size:15px;box-sizing:border-box}
 #gkBar .gkt{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #gkBar button,#gkBar select{font:inherit;font-weight:700;border:0;border-radius:8px;height:34px;padding:0 10px;background:#fff;color:#3b2500;cursor:pointer;white-space:nowrap}
-.gkv{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}.gkv button{font:inherit;text-align:left;border:2px solid #cdbfdc;border-radius:12px;background:#fff;color:inherit;padding:12px;cursor:pointer}.gkv button:hover{border-color:#8e1f8f}.gkv b,.gkv small{display:block}.gkv small{margin-top:4px;color:#5b6478}
+.gkv{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}.gkv button{font:inherit;text-align:left;border:2px solid #beccdd;border-radius:12px;background:#fff;color:inherit;padding:12px;cursor:pointer}.gkv button:hover{border-color:#1257a8}.gkv b,.gkv small{display:block}.gkv small{margin-top:4px;color:#5b6478}
 @media(max-width:760px){#gkBar button span,#gkBar .gkt span{display:none}#gkBar{gap:6px;padding:0 6px}}@media print{#gkBar{display:none}body{padding-top:0!important}}`;
   document.head.appendChild(css);
 
