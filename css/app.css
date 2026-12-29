@@ -648,3 +648,13 @@ table.bangma.to th,table.bangma.to td{font-size:30px;padding:8px 22px}
 
 /* chọn lớp 10, 11, 12 ở trang chủ */
 .lopnav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}.lopnav .btn{min-width:120px;font-size:1.05rem}
+/* trình duyệt cũ không có MathML: tự vẽ phân số, chỉ số, căn bằng CSS (xem thuMathML trong js/cong-thuc.js) */
+.mml-cu mfrac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15}
+.mml-cu mfrac>*{padding:0 .15em}
+.mml-cu mfrac>:first-child{border-bottom:1px solid currentColor}
+.mml-cu msup>:nth-child(2),.mml-cu msubsup>:nth-child(3){font-size:.72em;vertical-align:super}
+.mml-cu msub>:nth-child(2),.mml-cu msubsup>:nth-child(2){font-size:.72em;vertical-align:sub}
+.mml-cu mover{display:inline-flex;flex-direction:column-reverse;vertical-align:bottom;text-align:center;line-height:.8}
+.mml-cu msqrt{border-top:1px solid currentColor}
+.mml-cu msqrt::before{content:"√"}
+.mml-cu mi{font-style:italic}

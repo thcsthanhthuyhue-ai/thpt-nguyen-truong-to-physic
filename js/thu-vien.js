@@ -195,7 +195,7 @@ function tex2mml(src) {
       }
       return '<mn>' + s + '</mn>';
     }
-    if (/[a-zA-Z]/.test(c)) { i++; return '<mi>' + c + '</mi>'; }
+    if (/\p{L}/u.test(c)) { i++; return '<mi>' + c + '</mi>'; }
     i++;
     if (c === '~') return '<mspace width="0.28em"/>';
     if (c === '-') return '<mo>−</mo>';
