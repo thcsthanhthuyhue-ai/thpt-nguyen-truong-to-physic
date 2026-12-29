@@ -169,7 +169,7 @@ function tex2mml(src) {
     if (c === '\\') {
       i++;
       let name = '';
-      if (/[a-zA-Z]/.test(src[i])) { while (/[a-zA-Z]/.test(src[i])) name += src[i++]; }
+      if (/[a-zA-Z]/.test(src[i])) { while (i < src.length && /[a-zA-Z]/.test(src[i])) name += src[i++]; }
       else name = src[i++];
       if (name === ',') return '<mspace width="0.17em"/>';
       if (name === ';' || name === ':') return '<mspace width="0.28em"/>';
@@ -182,6 +182,7 @@ function tex2mml(src) {
       if (name === 'underline') return `<munder><mrow>${atom()}</mrow><mo stretchy="true">_</mo></munder>`;
       if (name === 'vec' || name === 'overrightarrow') return `<mover><mrow>${atom()}</mrow><mo stretchy="true">→</mo></mover>`;
       if (name === 'sqrt') { if (src[i] === '[') { i++; const bac = seq(']'); i++; return `<mroot><mrow>${atom()}</mrow><mrow>${bac}</mrow></mroot>`; } const a = atom(); return `<msqrt><mrow>${a}</mrow></msqrt>`; }
+      if (/^[Α-Ωα-ω]$/.test(TEX_SYM[name])) return `<mi${/[Α-Ω]/.test(TEX_SYM[name]) ? ' mathvariant="normal"' : ''}>${TEX_SYM[name]}</mi>`; // chữ Hi Lạp là kí hiệu đại lượng, không phải toán tử
       if (TEX_SYM[name]) return '<mo>' + TEX_SYM[name] + '</mo>';
       return '<mtext>' + esc(name) + '</mtext>';
     }

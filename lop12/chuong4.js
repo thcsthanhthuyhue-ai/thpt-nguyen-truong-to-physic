@@ -10,8 +10,8 @@ chuong({ lop: 12, so: 4, ten: 'Chương IV. Vật lí hạt nhân',
     ['CHUKÌBÁNRÃ', 'Thời gian để một nửa số hạt nhân phân rã (4 từ).']] } }, String.raw`
 @21 ⚛️ Cấu trúc hạt nhân | Thí nghiệm Rutherford, nuclôn, đồng vị. | hat-nhan
 * Thí nghiệm tán xạ hạt alpha cho thấy hạt nhân rất nhỏ, mang điện dương, tập trung gần hết khối lượng nguyên tử.
-* Hạt nhân gồm Z prôtôn và N = A − Z nơtron; kí hiệu $^{A}_{Z}X$.
-* Đồng vị: cùng số prôtôn, khác số nơtron. Bán kính hạt nhân R ≈ 1,2.10⁻¹⁵.A^(1/3) m.
+* Hạt nhân gồm Z prôtôn và $N = A - Z$ nơtron; kí hiệu $^{A}_{Z}X$.
+* Đồng vị: cùng số prôtôn, khác số nơtron. Bán kính hạt nhân $R \approx 1{,}2\cdot 10^{-15}\cdot A^{1/3}$ m.
 ? B Hạt nhân nguyên tử được cấu tạo từ
 + prôtôn và nơtron.
 - prôtôn và êlectron.
@@ -29,7 +29,7 @@ chuong({ lop: 12, so: 4, ten: 'Chương IV. Vật lí hạt nhân',
 - 13.
 - 27.
 - 40.
-! 27 − 13.
+! $27 - 13$.
 ? H Trong thí nghiệm Rutherford, hầu hết hạt alpha xuyên thẳng qua lá vàng chứng tỏ
 + nguyên tử phần lớn là khoảng trống.
 - hạt nhân mang điện âm.
@@ -41,24 +41,24 @@ chuong({ lop: 12, so: 4, ten: 'Chương IV. Vật lí hạt nhân',
 - 29.
 - 10.
 - 124.
-! 143 − 124.
+! $143 - 124$.
 ? H Điện tích của hạt nhân $^{12}_{6}\text{C}$ là
 + +6e.
 - +12e.
 - −6e.
 - 0.
-! Q = Ze.
+! $Q = Ze$.
 # Xét hai hạt nhân $^{35}_{17}\text{Cl}$ và $^{37}_{17}\text{Cl}$.
-S V Bán kính của hai hạt nhân bằng nhau. ! R tỉ lệ A^(1/3) nên khác nhau.
-Đ B Hai hạt nhân là đồng vị của nhau. ! Cùng Z = 17.
-Đ H Hạt nhân thứ hai nhiều hơn hạt nhân thứ nhất 2 nơtron. ! 20 − 18.
+S V Bán kính của hai hạt nhân bằng nhau. ! R tỉ lệ $A^{1/3}$ nên khác nhau.
+Đ B Hai hạt nhân là đồng vị của nhau. ! Cùng $Z = 17$.
+Đ H Hạt nhân thứ hai nhiều hơn hạt nhân thứ nhất 2 nơtron. ! $20 - 18$.
 S H Điện tích hai hạt nhân khác nhau. ! Cùng bằng +17e.
-= H 22 | Hạt nhân $^{40}_{18}\text{Ar}$ có bao nhiêu nơtron? ! 40 − 18.
-= V 3,6 | Lấy R = 1,2.A^(1/3) fm. Bán kính của hạt nhân có A = 27 là bao nhiêu femtômét? ! 1,2.3.
+= H 22 | Hạt nhân $^{40}_{18}\text{Ar}$ có bao nhiêu nơtron? ! $40 - 18$.
+= V 3,6 | Lấy $R = 1{,}2\cdot A^{1/3}$ fm. Bán kính của hạt nhân có $A = 27$ là bao nhiêu femtômét? ! $1{,}2\cdot 3$.
 @22 💥 Phản ứng hạt nhân và năng lượng liên kết | Định luật bảo toàn, độ hụt khối, phân hạch, nhiệt hạch. | hat-nhan
 * Phản ứng hạt nhân bảo toàn số nuclôn và điện tích.
-* Độ hụt khối: Δm = Zm(p) + (A − Z)m(n) − m(X); năng lượng liên kết: E(lk) = Δmc²; 1 u ≈ 931,5 MeV/c².
-* Năng lượng liên kết riêng E(lk)/A càng lớn, hạt nhân càng bền vững.
+* Độ hụt khối: $\Delta m = Zm_{\text{p}} + (A - Z)m_{\text{n}} - m_{\text{X}}$; năng lượng liên kết: $E_{\text{lk}} = \Delta mc^{2}$; 1 u ≈ 931,5 MeV/c².
+* Năng lượng liên kết riêng $\frac{E_{\text{lk}}}{A}$ càng lớn, hạt nhân càng bền vững.
 * Phân hạch: hạt nhân nặng vỡ thành hai mảnh; nhiệt hạch: hạt nhân nhẹ tổng hợp thành hạt nhân nặng hơn; cả hai đều toả năng lượng.
 ? B Trong phản ứng hạt nhân, đại lượng nào được bảo toàn?
 + Số nuclôn và điện tích.
@@ -71,13 +71,13 @@ S H Điện tích hai hạt nhân khác nhau. ! Cùng bằng +17e.
 - năng lượng liên kết.
 - độ hụt khối.
 - số khối.
-! E(lk)/A càng lớn càng bền.
+! $\frac{E_{\text{lk}}}{A}$ càng lớn càng bền.
 ? H Cho phản ứng $^{2}_{1}\text{H} + ^{3}_{1}\text{H} \to ^{4}_{2}\text{He} + X$. Hạt X là
 + nơtron.
 - prôtôn.
 - êlectron.
 - hạt alpha.
-! A = 1, Z = 0.
+! $A = 1$, $Z = 0$.
 ? H Phản ứng nhiệt hạch là phản ứng
 + tổng hợp hai hạt nhân nhẹ thành hạt nhân nặng hơn.
 - vỡ hạt nhân nặng thành hai mảnh.
@@ -89,24 +89,24 @@ S H Điện tích hai hạt nhân khác nhau. ! Cùng bằng +17e.
 - 31 MeV.
 - 280 MeV.
 - 2,8 MeV.
-! 0,03.931,5 = 27,9.
+! $0{,}03\cdot 931{,}5 = 27{,}9$.
 ? V Năng lượng liên kết của $^{56}_{26}\text{Fe}$ là 492,8 MeV. Năng lượng liên kết riêng là
 + 8,8 MeV/nuclôn.
 - 18,95 MeV/nuclôn.
 - 16,4 MeV/nuclôn.
 - 6,0 MeV/nuclôn.
-! 492,8/56.
+! $\frac{492{,}8}{56}$.
 # Cho phản ứng phân hạch $^{235}_{92}\text{U} + ^{1}_{0}\text{n} \to ^{140}_{54}\text{Xe} + ^{94}_{38}\text{Sr} + k\,^{1}_{0}\text{n}$, mỗi phản ứng toả 200 MeV.
-Đ H Giá trị của k là 2. ! 236 = 140 + 94 + k.
+Đ H Giá trị của k là 2. ! $236 = 140 + 94 + k$.
 Đ B Đây là phản ứng toả năng lượng. ! Phân hạch toả năng lượng.
 S H Tổng khối lượng nghỉ các hạt sau phản ứng lớn hơn trước phản ứng. ! Toả năng lượng nên nhỏ hơn.
-S V 10²⁰ phản ứng như vậy toả ra 3,2.10⁸ J. ! 10²⁰.200.1,6.10⁻¹³ = 3,2.10⁹ J.
-= V 7,1 | Hạt nhân $^{4}_{2}\text{He}$ có năng lượng liên kết 28,3 MeV. Năng lượng liên kết riêng là bao nhiêu MeV/nuclôn (làm tròn đến một chữ số thập phân)? ! 28,3/4 = 7,075.
-= V 3 | Phản ứng $^{235}_{92}\text{U} + ^{1}_{0}\text{n} \to ^{141}_{56}\text{Ba} + ^{92}_{36}\text{Kr} + k\,^{1}_{0}\text{n}$. Giá trị của k là bao nhiêu? ! 236 − 233.
+S V $10^{20}$ phản ứng như vậy toả ra $3{,}2\cdot 10^{8}$ J. ! $10^{20}\cdot 200\cdot 1{,}6\cdot 10^{-13} = 3{,}2\cdot 10^{9}$ J.
+= V 7,1 | Hạt nhân $^{4}_{2}\text{He}$ có năng lượng liên kết 28,3 MeV. Năng lượng liên kết riêng là bao nhiêu MeV/nuclôn (làm tròn đến một chữ số thập phân)? ! $\frac{28{,}3}{4} = 7{,}075$.
+= V 3 | Phản ứng $^{235}_{92}\text{U} + ^{1}_{0}\text{n} \to ^{141}_{56}\text{Ba} + ^{92}_{36}\text{Kr} + k\,^{1}_{0}\text{n}$. Giá trị của k là bao nhiêu? ! $236 - 233$.
 @23 ☢️ Hiện tượng phóng xạ | Tia α, β, γ, định luật phóng xạ, độ phóng xạ. | phong-xa
 * Phóng xạ là quá trình tự phát và ngẫu nhiên, không phụ thuộc yếu tố bên ngoài như nhiệt độ, áp suất.
 * Tia α là $^{4}_{2}\text{He}$; β⁻ là êlectron; β⁺ là pôzitrôn; γ là sóng điện từ, đâm xuyên mạnh nhất.
-* Định luật: N = N₀.2^(−t/T) = N₀e^(−λt); λ = ln2/T; độ phóng xạ H = λN (Bq).
+* Định luật: $N = N_{0}\cdot 2^{-\frac{t}{T}} = N_{0}e^{-\lambda t}$; $\lambda = \frac{\text{ln}\,2}{T}$; độ phóng xạ $H = \lambda N$ (Bq).
 ? B Tia nào sau đây là sóng điện từ?
 + Tia γ.
 - Tia α.
@@ -120,10 +120,10 @@ S V 10²⁰ phản ứng như vậy toả ra 3,2.10⁸ J. ! 10²⁰.200.1,6.10�
 - vêbe (Wb).
 ! 1 Bq = 1 phân rã/giây.
 ? H Hạt nhân $^{226}_{88}\text{Ra}$ phóng xạ α biến thành hạt nhân có
-+ A = 222, Z = 86.
-- A = 222, Z = 88.
-- A = 226, Z = 87.
-- A = 224, Z = 86.
++ $A = 222$, $Z = 86$.
+- $A = 222$, $Z = 88$.
+- $A = 226$, $Z = 87$.
+- $A = 224$, $Z = 86$.
 ! Mất 4 nuclôn, 2 prôtôn.
 ? H Trong phóng xạ β⁻, so với hạt nhân mẹ, hạt nhân con có
 + số khối không đổi, số prôtôn tăng 1.
@@ -136,13 +136,13 @@ S V 10²⁰ phản ứng như vậy toả ra 3,2.10⁸ J. ! 10²⁰.200.1,6.10�
 - 25% ban đầu.
 - 87,5% ban đầu.
 - 33,3% ban đầu.
-! 1/8.
+! $\frac{1}{8}$.
 ? V Chất phóng xạ có chu kì bán rã 8 ngày, ban đầu có 80 g. Sau 24 ngày khối lượng còn lại là
 + 10 g.
 - 20 g.
 - 70 g.
 - 26,7 g.
-! 80/8.
+! $\frac{80}{8}$.
 ? V Số hạt nhân còn lại của một mẫu chất phóng xạ theo thời gian cho như hình. Chu kì bán rã là
 + 5 ngày.
 - 10 ngày.
@@ -151,12 +151,12 @@ S V 10²⁰ phản ứng như vậy toả ra 3,2.10⁸ J. ! 10²⁰.200.1,6.10�
 ! Từ 80 xuống 40 mất 5 ngày.
 % { k: 'dothi', x: 't (ngày)', y: 'N (10²⁰ hạt)', cong: true, X: [0, 20, 5], Y: [0, 80, 20], d: [[0, 80], [2.5, 56.6], [5, 40], [7.5, 28.3], [10, 20], [15, 10], [20, 5]] }
 # Iốt $^{131}_{53}\text{I}$ phóng xạ β⁻ với chu kì bán rã 8 ngày, dùng trong y tế.
-S V Sau 32 ngày, 1/16 số hạt nhân ban đầu đã phân rã. ! Đã phân rã 15/16.
+S V Sau 32 ngày, $\frac{1}{16}$ số hạt nhân ban đầu đã phân rã. ! Đã phân rã $\frac{15}{16}$.
 Đ H Hạt nhân con có 54 prôtôn. ! β⁻ làm Z tăng 1.
 S B Đun nóng mẫu làm iốt phân rã nhanh hơn. ! Không phụ thuộc nhiệt độ.
-Đ V Sau 16 ngày, độ phóng xạ của mẫu giảm còn 1/4. ! Hai chu kì.
-= V 75 | Sau hai chu kì bán rã, bao nhiêu phần trăm số hạt nhân ban đầu đã phân rã? ! 1 − 1/4.
-= V 30 | Một chất phóng xạ sau 90 phút chỉ còn 1/8 số hạt nhân ban đầu. Chu kì bán rã là bao nhiêu phút? ! 90/3.
+Đ V Sau 16 ngày, độ phóng xạ của mẫu giảm còn $\frac{1}{4}$. ! Hai chu kì.
+= V 75 | Sau hai chu kì bán rã, bao nhiêu phần trăm số hạt nhân ban đầu đã phân rã? ! $1 - \frac{1}{4}$.
+= V 30 | Một chất phóng xạ sau 90 phút chỉ còn $\frac{1}{8}$ số hạt nhân ban đầu. Chu kì bán rã là bao nhiêu phút? ! $\frac{90}{3}$.
 @24 🏭 Công nghiệp hạt nhân | Nhà máy điện hạt nhân, y học hạt nhân, an toàn phóng xạ. | phong-xa
 * Nhà máy điện hạt nhân dùng năng lượng phân hạch (U-235) đun nước tạo hơi quay tua bin; thanh điều khiển hấp thụ nơtron để giữ phản ứng dây chuyền ổn định.
 * Đồng vị phóng xạ dùng trong chẩn đoán, điều trị ung thư, bảo quản thực phẩm, xác định tuổi cổ vật bằng C-14.
@@ -196,53 +196,53 @@ S B Đun nóng mẫu làm iốt phân rã nhanh hơn. ! Không phụ thuộc nhi
 - 320 MW.
 - 1 320 MW.
 - 3 200 MW.
-! 1 000/0,32.
+! $\frac{1\,000}{0{,}32}$.
 # Một nhà máy điện hạt nhân dùng U-235, mỗi phân hạch toả 200 MeV.
 S H Rút hết thanh điều khiển ra ngoài thì phản ứng dừng lại. ! Phản ứng mạnh lên; cắm sâu vào mới dừng.
-Đ V 1 kg U-235 phân hạch hết toả năng lượng khoảng 8,2.10¹³ J. ! (1 000/235).6,02.10²³.200.1,6.10⁻¹³.
+Đ V 1 kg U-235 phân hạch hết toả năng lượng khoảng $8{,}2\cdot 10^{13}$ J. ! $\frac{1\,000}{235}\cdot 6{,}02\cdot 10^{23}\cdot 200\cdot 1{,}6\cdot 10^{-13}$.
 Đ B Năng lượng phân hạch được dùng để đun nước thành hơi làm quay tua bin. ! Nguyên lí chung.
 S H Chất thải của nhà máy không còn tính phóng xạ. ! Chất thải phóng xạ cần xử lí, lưu giữ lâu dài.
-= V 2 | Mẫu gỗ cổ có tỉ lệ C-14 bằng 25% so với gỗ mới. Tuổi mẫu gỗ gấp bao nhiêu lần chu kì bán rã của C-14? ! 25% = 1/2².
-= V 35 | Lò phản ứng có công suất nhiệt 2 000 MW, nhà máy phát công suất điện 700 MW. Hiệu suất của nhà máy là bao nhiêu phần trăm? ! 700/2 000.
+= V 2 | Mẫu gỗ cổ có tỉ lệ C-14 bằng 25% so với gỗ mới. Tuổi mẫu gỗ gấp bao nhiêu lần chu kì bán rã của C-14? ! $25\% = \frac{1}{2^{2}}$.
+= V 35 | Lò phản ứng có công suất nhiệt 2 000 MW, nhà máy phát công suất điện 700 MW. Hiệu suất của nhà máy là bao nhiêu phần trăm? ! $\frac{700}{2\,000}$.
 @25 🧮 Bài tập về vật lí hạt nhân | Tổng hợp năng lượng liên kết, phản ứng, phóng xạ. | phong-xa
-* Năng lượng phản ứng: ΔE = (m(trước) − m(sau))c²; dương thì toả năng lượng.
-* Số hạt trong m gam chất: N = (m/M).N(A).
-* Phóng xạ: N = N₀.2^(−t/T); số hạt đã phân rã ΔN = N₀ − N; độ phóng xạ giảm cùng quy luật.
+* Năng lượng phản ứng: $\Delta E = (m_{\text{trước}} - m_{\text{sau}})c^{2}$; dương thì toả năng lượng.
+* Số hạt trong m gam chất: $N = \frac{m}{M}\cdot N_{\text{A}}$.
+* Phóng xạ: $N = N_{0}\cdot 2^{-\frac{t}{T}}$; số hạt đã phân rã $\Delta N = N_{0} - N$; độ phóng xạ giảm cùng quy luật.
 ? V Tổng khối lượng các hạt trước phản ứng lớn hơn sau phản ứng 0,02 u (1 u = 931,5 MeV/c²). Phản ứng
 + toả 18,63 MeV.
 - thu 18,63 MeV.
 - toả 1,863 MeV.
 - thu 0,02 MeV.
-! 0,02.931,5.
+! $0{,}02\cdot 931{,}5$.
 ? V Hạt nhân $^{238}_{92}\text{U}$ biến thành $^{206}_{82}\text{Pb}$ sau
 + 8 phóng xạ α và 6 phóng xạ β⁻.
 - 6 phóng xạ α và 8 phóng xạ β⁻.
 - 8 phóng xạ α và 8 phóng xạ β⁻.
 - 10 phóng xạ α và 6 phóng xạ β⁻.
-! 32/4 = 8; 92 − 16 + 6 = 82.
+! $\frac{32}{4} = 8$; $92 - 16 + 6 = 82$.
 ? V Số hạt nhân trong 12 g cacbon-12 là
-+ 6,02.10²³.
-- 12.10²³.
-- 7,2.10²⁴.
-- 1,2.10²².
++ $6{,}02\cdot 10^{23}$.
+- $12\cdot 10^{23}$.
+- $7{,}2\cdot 10^{24}$.
+- $1{,}2\cdot 10^{22}$.
 ! Đúng 1 mol.
 ? H Tỉ số giữa số hạt nhân con và số hạt nhân mẹ còn lại sau 2 chu kì bán rã là
 + 3.
 - 4.
-- 1/3.
-- 1/4.
-! (3/4)/(1/4).
+- $\frac{1}{3}$.
+- $\frac{1}{4}$.
+! $\frac{3}{4} : \frac{1}{4}$.
 ? V Độ phóng xạ của mẫu giảm từ 800 Bq còn 100 Bq trong 6 giờ. Chu kì bán rã là
 + 2 giờ.
 - 3 giờ.
 - 0,75 giờ.
 - 1 giờ.
-! 1/8 ứng với 3 chu kì.
+! $\frac{1}{8}$ ứng với 3 chu kì.
 # Pôlôni $^{210}_{84}\text{Po}$ phóng xạ α tạo thành chì, chu kì bán rã 138 ngày. Ban đầu có 21 g pôlôni nguyên chất.
-S H Sau 276 ngày toàn bộ pôlôni đã phân rã. ! Còn 1/4.
+S H Sau 276 ngày toàn bộ pôlôni đã phân rã. ! Còn $\frac{1}{4}$.
 Đ H Hạt nhân chì tạo thành là $^{206}_{82}\text{Pb}$. ! Bớt 4 nuclôn, 2 prôtôn.
-Đ V Sau 276 ngày còn lại 5,25 g pôlôni. ! 21/4.
+Đ V Sau 276 ngày còn lại 5,25 g pôlôni. ! $\frac{21}{4}$.
 S V Khối lượng chì tạo thành sau 138 ngày là 10,5 g. ! 0,05 mol.206 = 10,3 g.
-= V 8,6 | Hạt nhân có A = 100, độ hụt khối 0,923 u. Năng lượng liên kết riêng là bao nhiêu MeV/nuclôn (làm tròn đến một chữ số thập phân)? Cho 1 u = 931,5 MeV/c². ! 0,923.931,5/100 = 8,598.
+= V 8,6 | Hạt nhân có $A = 100$, độ hụt khối 0,923 u. Năng lượng liên kết riêng là bao nhiêu MeV/nuclôn (làm tròn đến một chữ số thập phân)? Cho 1 u = 931,5 MeV/c². ! $\frac{0{,}923\cdot 931{,}5}{100} = 8{,}598$.
 = V 15 | Mẫu chất phóng xạ có chu kì bán rã 5 giờ. Sau bao nhiêu giờ độ phóng xạ còn 12,5% ban đầu? ! 3 chu kì.
 `);
