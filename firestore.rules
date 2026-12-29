@@ -1,9 +1,9 @@
 rules_version = '2';
-// Luật bảo mật – Phòng học đa năng thông minh Vật lí THPT (chế độ thành phố). Quản trị tổng: cannv1974@gmail.com
+// Luật bảo mật – Phòng học đa năng thông minh Vật lí THPT (chế độ thành phố). Quản trị tổng: cannv1974@gmail.com, anhhanguyenthi@gmail.com
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function isSuper() { return signedIn() && request.auth.token.email == 'cannv1974@gmail.com' && request.auth.token.email_verified == true; }
+    function isSuper() { return signedIn() && request.auth.token.email in ['cannv1974@gmail.com', 'anhhanguyenthi@gmail.com'] && request.auth.token.email_verified == true; }
     function hasProf() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
     function prof() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
     function isTeacher() { return hasProf() && prof().approved == true; }

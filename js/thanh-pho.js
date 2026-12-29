@@ -38,7 +38,7 @@ async function cityLogin() {
     $('#rGo').onclick = async () => {
       const em = $('#rEm').value.trim().toLowerCase(), sup = $('#rSuper').checked;
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return fb('bad', 'Email chưa hợp lệ.');
-      if (sup && em !== CITY.superEmail()) return fb('bad', 'Email này không phải email quản trị tổng đã khai báo trong cấu hình.');
+      if (sup && !CITY.superEmails().includes(em)) return fb('bad', 'Email này không phải email quản trị tổng đã khai báo trong cấu hình.');
       const sid = $('#rSch').value, did = $('#rName').value;
       if (!sup && (!sid || !did)) return fb('bad', 'Hãy chọn trường và họ tên của thầy/cô.');
       const pw = tempPw(); fb('info', '⏳ Đang tạo tài khoản…');
@@ -405,13 +405,13 @@ function cMe(box, { P, S }) {
 
 /* ================== KẾT NỐI FIREBASE, LUẬT BẢO MẬT, GÓI GITHUB (PWA) ================== */
 function firestoreRules(superEmail) {
-  const SE = String(superEmail || 'EMAIL_QUAN_TRI_TONG@gmail.com').toLowerCase().replace(/[^a-z0-9@._+\-]/g, '');
+  const DS = String(superEmail || 'EMAIL_QUAN_TRI_TONG@gmail.com').toLowerCase().split(/[\s,;]+/).map(x => x.replace(/[^a-z0-9@._+\-]/g, '')).filter(x => /@/.test(x)), SE = DS.join(', '), SL = DS.map(x => `'${x}'`).join(', ');
   return `rules_version = '2';
 // Luật bảo mật – Phòng học đa năng thông minh Vật lí THPT (chế độ thành phố). Quản trị tổng: ${SE}
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function isSuper() { return signedIn() && request.auth.token.email == '${SE}' && request.auth.token.email_verified == true; }
+    function isSuper() { return signedIn() && request.auth.token.email in [${SL}] && request.auth.token.email_verified == true; }
     function hasProf() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
     function prof() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
     function isTeacher() { return hasProf() && prof().approved == true; }
@@ -514,7 +514,7 @@ function connectHTML() {
   const bk = BK(), fb = bk.fb || {};
   return `<p><b>Kết nối cơ sở dữ liệu Firebase</b> và đưa phần mềm lên <b>GitHub Pages</b>. Làm một lần, sau đó gửi link cho giáo viên và học sinh toàn thành phố.</p>
   <div class="form-grid"><label>apiKey<input id="cxKey" value="${esc(fb.apiKey || '')}" placeholder="AIza…"></label><label>projectId<input id="cxPid" value="${esc(fb.projectId || '')}" placeholder="vatli-thpt"></label>
-    <label>Email quản trị tổng (của thầy)<input id="cxSup" type="email" value="${esc(fb.super || '')}" placeholder="ten@gmail.com"></label><label>Địa chỉ web (sau khi đăng GitHub Pages)<input id="cxUrl" value="${esc(store.get(LS_PUB, ''))}" placeholder="https://ten.github.io/phonghoc_vatli_THPT/"></label></div>
+    <label>Email quản trị tổng (nhiều người thì cách nhau bằng dấu phẩy)<input id="cxSup" type="text" inputmode="email" value="${esc(fb.super || '')}" placeholder="ten@gmail.com"></label><label>Địa chỉ web (sau khi đăng GitHub Pages)<input id="cxUrl" value="${esc(store.get(LS_PUB, ''))}" placeholder="https://ten.github.io/phonghoc_vatli_THPT/"></label></div>
   <div class="row"><button class="btn main" id="cxSave">💾 Lưu &amp; bật chế độ thành phố</button><button class="btn" id="cxTest">🔌 Kiểm tra kết nối</button><button class="btn" id="cxRules">📋 Sao chép luật bảo mật</button><button class="btn warm" id="cxZip">📦 Tải gói đưa lên GitHub (.zip)</button><button class="btn ghost" id="cxOff">Tắt (về chế độ máy đơn)</button></div>
   <div class="fb" id="cxFb"></div>
   <details class="howto" open><summary>📘 Các bước thầy làm trên Firebase (một lần)</summary><ol>

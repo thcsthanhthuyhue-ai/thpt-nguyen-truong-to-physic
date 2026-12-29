@@ -3,7 +3,7 @@
    (bấm biểu tượng ✏️ "Edit this file" → sửa → Commit changes).
    - backend: 'local' (lưu trên từng máy, KHÔNG cần máy chủ) | 'firebase' (dùng chung nhiều trường) | 'sheets'
    - fb: cấu hình Firebase MỚI, dành riêng cho bản Vật lí THPT (xem HUONG_DAN.md).
-     Điền apiKey, projectId, super (email quản trị tổng) rồi đổi backend thành 'firebase'.
+     Điền apiKey, projectId, super (email quản trị tổng, nhiều người cách nhau bằng dấu phẩy) rồi đổi backend thành 'firebase'.
      KHÔNG dùng lại project Firebase của các bản THCS.
    - settings: testMinutes (phút làm bài kiểm tra), practiceMinutes, graceSec (số giây
      được phép rời màn hình trước khi tự động thu bài), fullscreen, showAnswers, source
@@ -15,7 +15,7 @@ window.APP_CFG = {
   "fb": {
     "apiKey": "AIzaSyBqRTGPFD-x6Ur5ETv2wpP6-Y1mdL3JP-M",
     "projectId": "physic-thpt",
-    "super": "cannv1974@gmail.com"
+    "super": "cannv1974@gmail.com, anhhanguyenthi@gmail.com"
   },
   "settings": {
     "testMinutes": 50,

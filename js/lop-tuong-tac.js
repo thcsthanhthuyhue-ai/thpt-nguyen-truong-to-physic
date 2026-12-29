@@ -960,7 +960,7 @@ const LS_CU = 'VLTHPT_city_user', TSTD = 'TSTD';
 const CITY = {
   on() { return NET.kind() === 'firebase'; },
   key: () => BK().fb.apiKey, pid: () => BK().fb.projectId,
-  superEmail: () => String((BK().fb || {}).super || '').trim().toLowerCase(),
+  superEmails: () => String((BK().fb || {}).super || '').toLowerCase().split(/[\s,;]+/).filter(x => /@/.test(x)), // một hoặc nhiều quản trị tổng, cách nhau bằng dấu phẩy
   base() { return `https://firestore.googleapis.com/v1/projects/${CITY.pid()}/databases/(default)/documents`; },
   full(path) { return `projects/${CITY.pid()}/databases/(default)/documents/${path}`; },
   /* ---------- chuyển đổi dữ liệu Firestore ---------- */
@@ -1037,7 +1037,7 @@ const CITY = {
     }
   },
   /* ---------- hồ sơ & vai trò ---------- */
-  isSuper() { return !!(CITY.U && CITY.superEmail() && CITY.U.email === CITY.superEmail()); },
+  isSuper() { return !!(CITY.U && CITY.superEmails().includes(String(CITY.U.email || '').toLowerCase())); },
   role() { return CITY.isSuper() ? 'super' : CITY.PROF ? CITY.PROF.role : ''; },
   school() { return CITY.isSuper() ? '*' : CITY.PROF ? CITY.PROF.school : ''; },
   canAdmin(s) { return CITY.isSuper() || (CITY.PROF && CITY.PROF.role === 'school_admin' && CITY.PROF.school === s); },
