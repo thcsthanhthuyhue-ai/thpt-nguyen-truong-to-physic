@@ -23,6 +23,7 @@ Phát triển từ mã nguồn Phòng học đa năng thông minh KHTN 6, bản 
 | `js/danh-sach-chuong.js` | Các file chương được nạp | Khi thêm chương |
 | `js/mo-phong.js`, `bai-hoc.html` | 24 mô phỏng và trang bài học | Người lập trình |
 | `js/hinh-vat-li.js` | Đồ thị, hình vẽ trong câu hỏi | Người lập trình |
+| `js/cong-thuc.js` | Đọc và ghi công thức Equation, số mũ, chỉ số dưới của Word | Người lập trình |
 | `js/ngan-hang.js` | Bộ đọc file chương, có mô tả cách viết câu hỏi | Người lập trình |
 | `firestore.rules` | Luật bảo mật dán vào Firebase | Thay email quản trị |
 

@@ -142,7 +142,7 @@ function fmtStamp(iso) { const d = new Date(iso); return `${pad2(d.getHours())}:
 function fmtDur(s) { s = Math.round(s); return `${Math.floor(s / 60)} phút ${pad2(s % 60)} giây`; }
 
 /* ================== LaTeX → MathML (bộ chuyển đổi gọn, chạy offline) ================== */
-const TEX_SYM = { times: '×', cdot: '·', approx: '≈', Rightarrow: '⇒', to: '→', rightarrow: '→', le: '≤', ge: '≥', leq: '≤', geq: '≥', neq: '≠',
+const TEX_SYM = { lt: '&lt;', gt: '&gt;', ne: '≠', Leftrightarrow: '⇔', leftarrow: '←', delta: 'δ', Sigma: 'Σ', Lambda: 'Λ', Psi: 'Ψ', psi: 'ψ', xi: 'ξ', nu: 'ν', kappa: 'κ', perp: '⊥', parallel: '∥', angle: '∠', degree: '°', sum: '∑', int: '∫', times: '×', cdot: '·', approx: '≈', Rightarrow: '⇒', to: '→', rightarrow: '→', le: '≤', ge: '≥', leq: '≤', geq: '≥', neq: '≠',
   Delta: 'Δ', pi: 'π', alpha: 'α', beta: 'β', gamma: 'γ', lambda: 'λ', omega: 'ω', varphi: 'φ', phi: 'φ', Phi: 'Φ', rho: 'ρ', mu: 'μ', eta: 'η', theta: 'θ', sigma: 'σ', epsilon: 'ε', varepsilon: 'ε', Omega: 'Ω', tau: 'τ', ell: 'ℓ', sim: '~', infty: '∞', '%': '%', ldots: '…', pm: '±', circ: '°', '{': '{', '}': '}', div: ':' };
 function tex2mml(src) {
   let i = 0;
@@ -175,9 +175,13 @@ function tex2mml(src) {
       if (name === ';' || name === ':') return '<mspace width="0.28em"/>';
       if (name === 'quad') return '<mspace width="1em"/>';
       if (name === 'text' || name === 'mathrm' || name === 'textrm') return '<mtext>' + esc(readGroupRaw()) + '</mtext>';
-      if (name === 'frac') { const a = atom(), b = atom(); return `<mfrac><mrow>${a}</mrow><mrow>${b}</mrow></mfrac>`; }
+      if (name === 'left' || name === 'right') return src[i] === '.' ? (i++, '') : '';
+      if (name === 'rm' || name === 'bf' || name === 'it' || name === 'displaystyle' || name === 'limits') return '';
+      if (name === 'frac' || name === 'dfrac' || name === 'tfrac') { const a = atom(), b = atom(); return `<mfrac><mrow>${a}</mrow><mrow>${b}</mrow></mfrac>`; }
+      const NGANG = { overline: '¯', bar: '¯', dot: '.', tilde: '~', hat: '^' }; if (NGANG[name]) return `<mover><mrow>${atom()}</mrow><mo${name === 'overline' ? ' stretchy="true"' : ''}>${NGANG[name]}</mo></mover>`;
+      if (name === 'underline') return `<munder><mrow>${atom()}</mrow><mo stretchy="true">_</mo></munder>`;
       if (name === 'vec' || name === 'overrightarrow') return `<mover><mrow>${atom()}</mrow><mo stretchy="true">→</mo></mover>`;
-      if (name === 'sqrt') { const a = atom(); return `<msqrt><mrow>${a}</mrow></msqrt>`; }
+      if (name === 'sqrt') { if (src[i] === '[') { i++; const bac = seq(']'); i++; return `<mroot><mrow>${atom()}</mrow><mrow>${bac}</mrow></mroot>`; } const a = atom(); return `<msqrt><mrow>${a}</mrow></msqrt>`; }
       if (TEX_SYM[name]) return '<mo>' + TEX_SYM[name] + '</mo>';
       return '<mtext>' + esc(name) + '</mtext>';
     }

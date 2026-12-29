@@ -551,21 +551,21 @@ async function ptRaDe({ topic, n1, n2, n3, ma, ten, dau = {}, daoCau = true, dao
   if (!mc.length && !tf.length && !sa.length) throw new Error('Chưa có câu hỏi phù hợp');
   const old = LANG, oldT = TEX_DEC, de = {}, png = new Map();
   const anh = async q => { if (!q.img) return []; if (!png.has(q)) { const A = q.img.html ? [...String(q.img.html).matchAll(/src="(data:image\/[^"]+)"/g)].map(m => m[1]) : []; if (!A.length) { const s = await hinhPNG(q.img); if (s) A.push(s); } png.set(q, A); } return png.get(q); };
-  const T = o => texChu(tr(o)).replace(/ ?\(video mô phỏng\)/g, '');
+  const T = o => texChu(tr(o), true).replace(/ ?\(video mô phỏng\)/g, '');
   /* xếp trước thứ tự cho từng mã */
   LANG = 'vi'; const KH = ma.map((m, k) => { const giu = goc && !k, x = a => daoCau && !giu ? xaoTron(a) : a, d = de[m] = { I: '', II: [], III: [] };
     const M = x(mc).map(q => { const o = daoPA && !giu ? ptDaoPA(q.o.map(v => T(v))) : q.o.map((_, i) => i); d.I += 'ABCD'[o.indexOf(q.a || 0)]; return [q, o]; });
     const F = x(tf).map(q => { const o = daoY && !giu ? xaoTron([0, 1, 2, 3]) : [0, 1, 2, 3]; d.II.push(o.map(j => q.s[j][1] ? 'Đ' : 'S').join('')); return [q, o]; });
     const S = x(sa).map(q => { d.III.push(dapAnTL(q.a)); return q; }); return { m, M, F, S }; });
   /* map[mã]: câu và phương án gốc ở từng vị trí, để phân tích gộp các mã; chu: trích câu dẫn */
-  const map = {}, chu = {}, trich = t => String(t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90); KH.forEach(k => map[k.m] = { I: k.M.map(([q, o]) => [mc.indexOf(q), o]), II: k.F.map(([q, o]) => [tf.indexOf(q), o]), III: k.S.map(q => sa.indexOf(q)) }); chu.I = mc.map(q => trich(T(q.q))); chu.II = tf.map(q => trich(T(q.ctx))); chu.III = sa.map(q => trich(T(q.q))); LANG = old;
+  const map = {}, chu = {}, trich = t => texChu(t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90); KH.forEach(k => map[k.m] = { I: k.M.map(([q, o]) => [mc.indexOf(q), o]), II: k.F.map(([q, o]) => [tf.indexOf(q), o]), III: k.S.map(q => sa.indexOf(q)) }); chu.I = mc.map(q => trich(T(q.q))); chu.II = tf.map(q => trich(T(q.ctx))); chu.III = sa.map(q => trich(T(q.q))); LANG = old;
   let hid = 5000;
   const viet = (ds) => async ({ P, PL, run, pic }) => {
     const nho = new Map(), hinh = async q => { let s = ''; for (const a of await anh(q)) { if (!nho.has(a)) nho.set(a, await pic(a)); const i = ++hid; s += nho.get(a).replace(/<wp:docPr id="\d+"/, `<wp:docPr id="${i}"`).replace(/<pic:cNvPr id="\d+"/, `<pic:cNvPr id="${i}"`); } return s; };
     const o1 = (w, x) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/></w:tcPr>${x}</w:tc>`, cham = (v, d) => v || d;
     const dauDe = m => `<w:tbl><w:tblPr><w:tblW w:w="9354" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="4100"/><w:gridCol w:w="5254"/></w:tblGrid><w:tr>${o1(4100, P(cham(dau.truong, 'TRƯỜNG …………………………').toUpperCase(), { b: true, center: true, sz: 24 }) + P('(Đề có ' + [mc.length, tf.length, sa.length].filter(Boolean).join(' + ') + ' câu)', { i: true, center: true, sz: 22 }))}${o1(5254, P(cham(ten, 'ĐỀ KIỂM TRA').toUpperCase(), { b: true, center: true, sz: 24 }) + P('Môn: ' + cham(dau.mon, '……………………'), { b: true, center: true, sz: 24 }) + P('Thời gian: ' + cham(dau.tg, '……') + ' phút' + (/\d/.test(dau.tg || '') ? ' (không kể thời gian phát đề)' : ''), { i: true, center: true, sz: 22 }))}</w:tr></w:tbl>` + P('MÃ ĐỀ ' + m, { b: true, center: true, sz: 28 }) + P('Họ và tên: ………………………………………… Lớp: ………… SBD: …………', { sz: 24 });
     /* bốn phương án: ngắn thì xếp 1 hàng, vừa thì 2 hàng, dài thì 4 hàng */
-    const pa = A => { const L = Math.max(...A.map(x => x.replace(/<br>/g, '    ').length)), c = A.some(x => /<br>/.test(x)) ? 1 : L <= 17 ? 4 : L <= 38 ? 2 : 1, tab = c === 4 ? [2340, 4680, 7020] : c === 2 ? [4680] : []; let s = '';
+    const pa = A => { const L = Math.max(...A.map(x => texChu(x).replace(/<br>/g, '    ').length)), c = A.some(x => /<br>/.test(x)) ? 1 : L <= 17 ? 4 : L <= 38 ? 2 : 1, tab = c === 4 ? [2340, 4680, 7020] : c === 2 ? [4680] : []; let s = '';
       for (let i = 0; i < A.length; i += c) s += `<w:p><w:pPr>${tab.length ? `<w:tabs>${tab.map(t => `<w:tab w:val="left" w:pos="${t}"/>`).join('')}</w:tabs>` : ''}<w:spacing w:after="60"/></w:pPr>${A.slice(i, i + c).map((x, j) => (j ? '<w:r><w:tab/></w:r>' : '') + run('ABCD'[i + j] + '. ', { b: true }) + run(x)).join('')}</w:p>`; return s; };
     let b = '';
     for (const [k, { m, M, F, S }] of ds.entries()) {
