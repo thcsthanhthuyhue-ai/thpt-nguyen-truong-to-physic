@@ -5,6 +5,7 @@
    Tạm đóng đề: đổi open thành false. Mã đề chỉ dùng chữ cái và chữ số.
    ===================================================================== */
 const DE_KHO = [
+  { _id: 'hk1vl12de3', title: 'Kiểm tra cuối học kì I – Vật lí 12 (Đề 3)', school: 's_thpt_nguyen_truong_to', grade: '12', classes: '', subject: 'Vật lí', date: '2027-01-01', teacher: 'Nguyễn Thị Ánh Hà', minutes: 50, need: [18, 4, 6], nq: 28, en: { mode: 'none', value: 1 }, show: false, chiKT: true, open: true },
   { _id: 'hk1vl12de2', title: 'Kiểm tra cuối học kì I – Vật lí 12 (Đề 2)', school: 's_thpt_nguyen_truong_to', grade: '12', classes: '', subject: 'Vật lí', date: '2026-12-29', teacher: 'Nguyễn Thị Ánh Hà', minutes: 50, need: [18, 4, 6], nq: 28, en: { mode: 'none', value: 1 }, show: false, chiKT: true, open: true }
 ];
 (() => {
